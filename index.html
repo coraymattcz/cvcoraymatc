@@ -1,1482 +1,1596 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corayma Ttito | Editorial Portfolio & CV</title>
-    <!-- Fuentes de Google: Playfair Display (Serif Elegante) y Plus Jakarta Sans (Sans-serif limpia) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* Variables con Paleta Personalizada: #7690bc, #ece8e4, #a7a7a7, #ffffff */
-        :root {
-            --bg-main: #ece8e4;          /* Beige neutro principal */
-            --bg-secondary: #ffffff;     /* Blanco puro para tarjetas y bloques */
-            --bg-accent: #ece8e4;        /* Fondo alternativo suave */
-            --text-dark: #222831;        /* Texto principal contraste oscuro */
-            --text-muted: #5a626a;       /* Gris suave para párrafos */
-            --color-accent: #7690bc;     /* Azul de marca principal (#7690bc) */
-            --color-accent-light: #9db2d4;/* Azul versión suave */
-            --color-gray: #a7a7a7;       /* Gris neutro (#a7a7a7) */
-            --border-color: #a7a7a7;     /* Bordes y líneas divisorias */
-            --border-dark: #222831;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-dark);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Tipografías */
-        .serif {
-            font-family: 'Playfair Display', Georgia, serif;
-        }
-
-        /* Estructura Contenedora */
-        .container {
-            max-width: 1240px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Header / Navegación Superior */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: rgba(236, 232, 228, 0.94);
-            backdrop-filter: blur(8px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .nav-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-        }
-
-        .brand-logo {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-decoration: none;
-            color: var(--text-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .brand-logo .dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--color-accent);
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2.5rem;
-        }
-
-        .nav-link {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--text-dark);
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 1.5px;
-            background-color: var(--color-accent);
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after, .nav-link.active::after {
-            width: 100%;
-        }
-
-        /* Botón Menú Hamburguesa */
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.5rem;
-        }
-
-        .hamburger-line {
-            display: block;
-            width: 28px;
-            height: 2px;
-            background-color: var(--text-dark);
-            margin: 6px 0;
-            transition: all 0.3s ease;
-        }
-
-        /* 1. HERO SECTION (Estilo Revista Editorial) */
-        .hero {
-            padding-top: 130px;
-            padding-bottom: 4rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #ffffff;
-            background-color: var(--color-accent);
-            padding: 0.35rem 0.9rem;
-            margin-bottom: 1.2rem;
-            border-radius: 2px;
-        }
-
-        .hero-title {
-            font-size: clamp(2.8rem, 5.5vw, 4.8rem);
-            font-weight: 800;
-            line-height: 1.02;
-            letter-spacing: -1.5px;
-            text-transform: uppercase;
-            color: var(--text-dark);
-            margin-bottom: 1rem;
-        }
-
-        .hero-subtitle {
-            font-size: 1.1rem;
-            font-weight: 600;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: var(--color-accent);
-            margin-bottom: 1.8rem;
-        }
-
-        .hero-quote {
-            font-size: 1.5rem;
-            line-height: 1.45;
-            color: var(--text-dark);
-            margin-bottom: 2rem;
-            max-width: 90%;
-        }
-
-        .hero-quote em {
-            font-style: italic;
-            font-weight: 400;
-            color: var(--color-accent);
-        }
-
-        .hero-meta {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .hero-meta-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* Fotografía Editorial */
-        .hero-portrait-wrapper {
-            position: relative;
-        }
-
-        .hero-portrait-card {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            padding: 12px;
-            position: relative;
-        }
-
-        .hero-portrait {
-            width: 100%;
-            height: 480px;
-            background-color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-        }
-
-        .hero-portrait-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-        }
-
-        .hero-portrait-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(34, 40, 49, 0.85);
-            color: #fff;
-            padding: 0.8rem 1rem;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            backdrop-filter: blur(4px);
-            z-index: 2;
-        }
-
-        /* 2. BARRA DE MÉTRICAS / DESTACADOS */
-        .metrics-bar {
-            background-color: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-            padding: 2.5rem 0;
-        }
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .metric-card {
-            border-left: 4px solid var(--color-accent);
-            padding-left: 1.5rem;
-            background-color: rgba(118, 144, 188, 0.05);
-            padding-top: 1rem;
-            padding-bottom: 1rem;
-            padding-right: 1rem;
-            border-radius: 0 4px 4px 0;
-        }
-
-        .metric-number {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--color-accent);
-            margin-bottom: 0.3rem;
-        }
-
-        .metric-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.2rem;
-        }
-
-        .metric-desc {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.4;
-        }
-
-        /* LAYOUT PRINCIPAL DE 2 COLUMNAS */
-        .content-section {
-            padding: 5rem 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .two-column-layout {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 4.5rem;
-        }
-
-        .column-header {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            margin-bottom: 2.5rem;
-            padding-bottom: 0.8rem;
-            border-bottom: 2px solid var(--text-dark);
-        }
-
-        .column-title {
-            font-size: 1.4rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-dark);
-        }
-
-        .column-subtitle {
-            font-size: 0.8rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--color-accent);
-            font-weight: 600;
-        }
-
-        /* 3. COLUMNA IZQUIERDA - EXPERIENCIA & CERTIFICACIONES */
-        .work-card {
-            margin-bottom: 2.8rem;
-            position: relative;
-        }
-
-        .work-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.6rem;
-        }
-
-        .work-role {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .work-tag {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            background-color: var(--color-accent);
-            color: #fff;
-            padding: 0.25rem 0.6rem;
-        }
-
-        .work-org {
-            font-size: 0.95rem;
-            color: var(--color-accent);
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-        }
-
-        .work-desc {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-            line-height: 1.55;
-        }
-
-        .key-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 0.8rem;
-        }
-
-        .key-list li {
-            font-size: 0.88rem;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-            padding-left: 1.2rem;
-            position: relative;
-        }
-
-        .key-list li::before {
-            content: "—";
-            position: absolute;
-            left: 0;
-            color: var(--color-accent);
-            font-weight: bold;
-        }
-
-        .cert-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.2rem;
-            margin-top: 1rem;
-        }
-
-        .cert-item {
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            padding: 1.2rem 1.5rem;
-            transition: border-color 0.3s ease;
-        }
-
-        .cert-item:hover {
-            border-color: var(--color-accent);
-        }
-
-        .cert-title {
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.2rem;
-        }
-
-        .cert-issuer {
-            font-size: 0.82rem;
-            color: var(--color-accent);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .cert-detail {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 0.4rem;
-        }
-
-        /* 4. COLUMNA DERECHA - SERVICIOS & COMPETENCIAS */
-        .skill-block {
-            margin-bottom: 2.2rem;
-            padding-bottom: 1.8rem;
-            border-bottom: 1px dashed var(--border-color);
-        }
-
-        .skill-block:last-child {
-            border-bottom: none;
-        }
-
-        .skill-category {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--color-accent);
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-category::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background-color: var(--color-accent);
-        }
-
-        .skill-text {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 0.8rem;
-        }
-
-        .skill-pill {
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            color: var(--text-dark);
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 0.4rem 0.8rem;
-            transition: all 0.25s ease;
-        }
-
-        .skill-pill:hover {
-            background-color: var(--color-accent);
-            color: #fff;
-            border-color: var(--color-accent);
-        }
-
-        /* 5. METODOLOGÍA Y PROCESO */
-        .process-section {
-            padding: 5rem 0;
-            background-color: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .process-header {
-            text-align: center;
-            max-width: 650px;
-            margin: 0 auto 4rem auto;
-        }
-
-        .process-header h2 {
-            font-size: 2rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-        }
-
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            position: relative;
-        }
-
-        .process-card {
-            background-color: var(--bg-main);
-            border: 1px solid var(--border-color);
-            border-top: 4px solid var(--color-accent);
-            padding: 2rem 1.5rem;
-            position: relative;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .process-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--color-accent);
-            box-shadow: 0 8px 20px rgba(118, 144, 188, 0.15);
-        }
-
-        .process-number {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--color-accent);
-            line-height: 1;
-            margin-bottom: 1rem;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .process-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .process-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        /* 6. CALL TO ACTION / BANNER INFERIOR */
-        .cta-section {
-            padding: 5rem 0;
-            text-align: center;
-            background-color: var(--bg-main);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .cta-box {
-            max-width: 750px;
-            margin: 0 auto;
-            border: 2px solid var(--color-accent);
-            padding: 3.5rem 2rem;
-            background-color: #ffffff;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(118, 144, 188, 0.12);
-        }
-
-        .cta-title {
-            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-            font-weight: 400;
-            color: var(--text-dark);
-            margin-bottom: 2rem;
-            line-height: 1.3;
-        }
-
-        .cta-title em {
-            font-style: italic;
-            font-weight: 700;
-            color: var(--color-accent);
-        }
-
-        .btn-editorial {
-            display: inline-block;
-            background-color: var(--color-accent);
-            color: #fff;
-            padding: 1rem 2.8rem;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            text-decoration: none;
-            border: 1px solid var(--color-accent);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(118, 144, 188, 0.3);
-        }
-
-        .btn-editorial:hover {
-            background-color: var(--text-dark);
-            border-color: var(--text-dark);
-            color: #fff;
-            box-shadow: none;
-        }
-
-        /* 7. FOOTER */
-        footer {
-            padding: 3.5rem 0;
-            background-color: var(--color-accent);
-            color: #ffffff;
-        }
-
-        .footer-grid {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .footer-brand {
-            font-size: 1.3rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #ffffff;
-        }
-
-        .footer-contact {
-            display: flex;
-            gap: 2rem;
-            font-size: 0.9rem;
-            color: #ffffff;
-            font-weight: 500;
-        }
-
-        .footer-contact a {
-            color: #ffffff;
-            text-decoration: none;
-            border-bottom: 1px rgba(255, 255, 255, 0.5) solid;
-            padding-bottom: 2px;
-            transition: all 0.2s ease;
-        }
-
-        .footer-contact a:hover {
-            color: var(--text-dark);
-            border-color: var(--text-dark);
-        }
-
-        .footer-copy {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.85);
-            width: 100%;
-            text-align: center;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        /* Notification Toast */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background-color: var(--text-dark);
-            color: #fff;
-            padding: 0.8rem 1.6rem;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border-left: 4px solid var(--color-accent);
-            z-index: 2000;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- NUEVO: Estilos del Formulario de Contacto --- */
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background-color: #ffffff;
-            border: 1px solid var(--border-color);
-            max-width: 1000px;
-            margin: 0 auto;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(118, 144, 188, 0.15);
-            text-align: left;
-        }
-
-        .contact-info {
-            padding: 3.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .contact-heading {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-            line-height: 1.1;
-        }
-
-        .contact-subheading {
-            font-size: 1.1rem;
-            color: var(--color-accent);
-            font-weight: 600;
-            margin-bottom: 2rem;
-        }
-
-        .contact-text {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 2.5rem;
-        }
-
-        .whatsapp-card {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem 1.2rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            max-width: max-content;
-        }
-
-        .whatsapp-card:hover {
-            border-color: var(--color-accent);
-            background-color: rgba(118, 144, 188, 0.05);
-        }
-
-        .whatsapp-icon {
-            background-color: rgba(118, 144, 188, 0.1);
-            padding: 0.8rem;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.3s ease;
-        }
-        
-        .whatsapp-icon svg {
-            width: 24px;
-            height: 24px;
-            fill: var(--color-accent);
-            transition: fill 0.3s ease;
-        }
-
-        .whatsapp-card:hover .whatsapp-icon {
-            background-color: var(--color-accent);
-        }
-        .whatsapp-card:hover .whatsapp-icon svg {
-            fill: #ffffff;
-        }
-
-        .wa-title {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-dark);
-        }
-
-        .wa-number {
-            display: block;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .contact-form-area {
-            background-color: var(--color-accent);
-            padding: 3.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .custom-form .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .custom-form label {
-            display: block;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #ffffff;
-            margin-bottom: 0.4rem;
-        }
-
-        .custom-form input,
-        .custom-form textarea {
-            width: 100%;
-            padding: 0.9rem 1rem;
-            background-color: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 0.9rem;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            resize: none;
-        }
-
-        .custom-form input::placeholder,
-        .custom-form textarea::placeholder {
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        .custom-form input:focus,
-        .custom-form textarea:focus {
-            outline: none;
-            border-color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-submit {
-            width: 100%;
-            background-color: #ffffff;
-            color: var(--color-accent);
-            font-weight: 700;
-            font-size: 0.95rem;
-            padding: 1rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            margin-top: 1.5rem;
-            font-family: inherit;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-submit:hover:not(:disabled) {
-            background-color: var(--bg-main);
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        .animate-spin {
-            animation: spin 1s linear infinite;
-        }
-
-        /* --- NUEVO: Animaciones Dinámicas (Scroll Reveal) --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal.active, .reveal-left.active, .reveal-right.active {
-            opacity: 1;
-            transform: translate(0, 0);
-        }
-        
-        /* Retrasos escalonados para listas y tarjetas */
-        .delay-100 { transition-delay: 100ms; }
-        .delay-200 { transition-delay: 200ms; }
-        .delay-300 { transition-delay: 300ms; }
-        .delay-400 { transition-delay: 400ms; }
-
-        /* Animación sutil de flotación para la foto */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-12px); }
-            100% { transform: translateY(0px); }
-        }
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-        /* ----------------------------------------------- */
-
-        /* RESPONSIVIDAD */
-        @media (max-width: 992px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-            }
-
-            .hero-portrait {
-                height: 380px;
-            }
-
-            .two-column-layout {
-                grid-template-columns: 1fr;
-                gap: 3.5rem;
-            }
-
-            .metrics-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .process-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hamburger {
-                display: block;
-            }
-            
-            /* Ajustes del Formulario Móvil */
-            .contact-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .contact-info, .contact-form-area {
-                padding: 2.5rem 1.5rem;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 80px);
-                background-color: var(--bg-main);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 2rem;
-                transition: left 0.35s ease;
-                border-top: 1px solid var(--border-color);
-            }
-
-            .nav-links.active {
-                left: 0;
-            }
-
-            .nav-link {
-                font-size: 1.1rem;
-            }
-
-            .process-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-grid {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-contact {
-                flex-direction: column;
-                gap: 0.8rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Corayma Yanira Ttito Cruz | Comunicación &amp; Marketing Digital</title>
+
+  <!-- Google Fonts: Tipografía editorial moderna y elegante -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Paleta oficial solicitada: #7690bc, #ece8e4, #2a2d2c y #ffffff -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slatebrand: {
+              DEFAULT: '#7690bc',
+              deep: '#4b6591',   /* Variante más profunda para textos pequeños legibles sobre blanco */
+              light: '#a4b7d6',  /* Variante clara para contraste óptimo sobre fondo oscuro #2a2d2c */
+              mist: '#eef2f8',   /* Tinte muy sutil para etiquetas y fondos suaves */
+            },
+            beige: {
+              DEFAULT: '#ece8e4',
+              deep: '#d6d0c9',
+              light: '#f5f3f0',
+            },
+            charcoal: {
+              DEFAULT: '#2a2d2c',
+              deep: '#1c1e1d',
+              soft: '#3e4240',
+            },
+            muted: '#575a58',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Estilos personalizados: texturas mate tipo papel claro y carbón oscuro (CSS puro + SVG turbulence) -->
+  <style>
+    /* Textura de papel algodón blanco mate (inspirada en el fondo claro adjunto) */
+    .paper-light {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(236, 232, 228, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 86% 12%, rgba(118, 144, 188, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 74% 68%, rgba(236, 232, 228, 0.5) 0%, transparent 42%),
+        radial-gradient(circle at 22% 84%, rgba(214, 208, 201, 0.25) 0%, transparent 40%),
+        repeating-linear-gradient(0deg, rgba(42, 45, 44, 0.012) 0px, rgba(42, 45, 44, 0.012) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(42, 45, 44, 0.01) 0px, rgba(42, 45, 44, 0.01) 1px, transparent 1px, transparent 4px);
+    }
+
+    /* Superposición sutil de grano fino para el papel claro */
+    .paper-light-grain {
+      position: relative;
+      isolation: isolate;
+    }
+    .paper-light-grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      filter: url(#finePaperFilter);
+      border-radius: inherit;
+    }
+    .paper-light-grain > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Textura mate oscura tipo cartulina/pizarra carbón (inspirada en el fondo oscuro adjunto #2a2d2c) */
+    .paper-dark {
+      background-color: #2a2d2c;
+      background-image:
+        radial-gradient(ellipse at 50% 40%, rgba(62, 66, 64, 0.52) 0%, rgba(42, 45, 44, 0.85) 55%, rgba(26, 28, 27, 0.96) 100%),
+        radial-gradient(circle at 20% 25%, rgba(118, 144, 188, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 82% 76%, rgba(236, 232, 228, 0.06) 0%, transparent 42%),
+        repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 5px);
+    }
+
+    /* Superposición de micrograno fino en bloques oscuros */
+    .paper-dark-grain {
+      position: relative;
+      isolation: isolate;
+    }
+    .paper-dark-grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      filter: url(#darkPaperFilter);
+      border-radius: inherit;
+    }
+    .paper-dark-grain > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Resaltado cuando el usuario activa el Modo Edición */
+    .edit-mode-active [data-editable="true"] {
+      outline: 1.5px dashed rgba(118, 144, 188, 0.9);
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+      transition: background-color 0.2s ease, outline-color 0.2s ease;
+    }
+    .edit-mode-active [data-editable="true"]:focus {
+      outline: 2px solid #7690bc;
+      background-color: rgba(118, 144, 188, 0.12);
+    }
+
+    /* Animación editorial suave */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Reglas optimizadas para exportar / imprimir en PDF A4 respetando colores y fondos */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #cv-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      /* Desactivar filtros SVG al imprimir para PDF liviano y nítido */
+      .paper-light-grain::before,
+      .paper-dark-grain::before {
+        display: none !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .edit-mode-active [data-editable="true"] {
+        outline: none !important;
+      }
+    }
+  </style>
 </head>
-<body>
 
-    <!-- Header & Navegación Minimalista -->
-    <header>
-        <div class="container">
-            <nav class="nav-inner">
-                <a href="#" class="brand-logo">
-                    Corayma Ttito <span class="dot"></span>
-                </a>
-                
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="#perfil" class="nav-link">Perfil</a></li>
-                    <li><a href="#experiencia" class="nav-link">Experiencia</a></li>
-                    <li><a href="#competencias" class="nav-link">Competencias</a></li>
-                    <li><a href="#proceso" class="nav-link">Metodología</a></li>
-                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
-                </ul>
+<body class="bg-beige text-charcoal font-sans antialiased overflow-x-hidden selection:bg-slatebrand selection:text-white">
 
-                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation">
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                </button>
-            </nav>
+  <!-- Filtros SVG invisibles para emular la textura orgánica de ambos papeles mate -->
+  <svg class="hidden" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="finePaperFilter" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="4" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="saturate" values="0" in="noise" result="gray" />
+        <feComponentTransfer in="gray">
+          <feFuncR type="linear" slope="0.18" intercept="0.82" />
+          <feFuncG type="linear" slope="0.18" intercept="0.82" />
+          <feFuncB type="linear" slope="0.18" intercept="0.82" />
+          <feFuncA type="linear" slope="0.45" />
+        </feComponentTransfer>
+      </filter>
+      <filter id="darkPaperFilter" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="saturate" values="0" in="noise" result="gray" />
+        <feComponentTransfer in="gray">
+          <feFuncR type="linear" slope="0.22" intercept="0.14" />
+          <feFuncG type="linear" slope="0.22" intercept="0.14" />
+          <feFuncB type="linear" slope="0.22" intercept="0.14" />
+          <feFuncA type="linear" slope="0.55" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Input oculto reutilizable para cargar fotografía profesional y logotipos -->
+  <input id="imageUploadInput" type="file" accept="image/*" class="hidden" aria-label="Subir imagen" />
+
+  <!-- Notificación flotante Toast (reemplaza alert()) -->
+  <div id="toast" class="no-print fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-3 bg-charcoal text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slatebrand/45 max-w-xs sm:max-w-sm">
+      <svg class="w-4 h-4 shrink-0 text-slatebrand-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+      </svg>
+      <p id="toastMessage" class="text-sm font-medium leading-snug">Listo</p>
+    </div>
+  </div>
+
+  <!-- Barra superior minimalista de navegación y acciones (oculta al imprimir) -->
+  <header class="no-print sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <div class="max-w-6xl mx-auto bg-white/95 backdrop-blur-md border border-beige-deep rounded-2xl shadow-sm px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <!-- Controles visuales tipo estudio editorial -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+          <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-slatebrand"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-beige-deep"></span>
         </div>
-    </header>
+        <span class="hidden sm:inline-block text-xs font-semibold tracking-wider uppercase text-muted truncate">
+          Corayma Ttito <span class="text-slatebrand">·</span> Currículum Vitae
+        </span>
+      </div>
 
-    <!-- 1. Encabezado y Cabecera Superior (Hero Section) -->
-    <section class="hero" id="perfil">
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-text-content reveal-left">
-                    <span class="hero-tag">Portfolio & CV Editorial</span>
-                    <h1 class="hero-title">Corayma<br>Ttito</h1>
-                    <div class="hero-subtitle">Comunicadora & Relaciones Públicas</div>
-                    
-                    <p class="hero-quote serif">
-                        "Desarrollo <em>estrategias comunicativas</em> que conectan personas y <em>fortalecen organizaciones</em>."
-                    </p>
+      <!-- Enlaces rápidos a secciones del CV -->
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-xs font-medium text-muted" aria-label="Secciones del CV">
+        <a href="#perfil" class="px-2.5 xl:px-3 py-1.5 rounded-xl hover:bg-beige hover:text-charcoal transition">Perfil</a>
+        <a href="#sobre-mi" class="px-2.5 xl:px-3 py-1.5 rounded-xl hover:bg-beige hover:text-charcoal transition">Sobre mí</a>
+        <a href="#experiencia" class="px-2.5 xl:px-3 py-1.5 rounded-xl hover:bg-beige hover:text-charcoal transition">Experiencia</a>
+        <a href="#formacion" class="px-2.5 xl:px-3 py-1.5 rounded-xl hover:bg-beige hover:text-charcoal transition">Formación</a>
+        <a href="#herramientas" class="px-2.5 xl:px-3 py-1.5 rounded-xl hover:bg-beige hover:text-charcoal transition">Herramientas</a>
+        <a href="#habilidades" class="px-2.5 xl:px-3 py-1.5 rounded-xl hover:bg-beige hover:text-charcoal transition">Habilidades</a>
+        <a href="#workflow" class="px-2.5 xl:px-3 py-1.5 rounded-xl hover:bg-beige hover:text-charcoal transition">Proceso</a>
+        <a href="#contacto" class="px-2.5 xl:px-3 py-1.5 rounded-xl hover:bg-beige hover:text-charcoal transition">Contacto</a>
+      </nav>
 
-                    <div class="hero-meta">
-                        <div class="hero-meta-item">
-                            <span>📍</span> Arequipa, Perú
-                        </div>
-                        <div class="hero-meta-item">
-                            <span>✦</span> UNSA
-                        </div>
-                    </div>
-                </div>
+      <!-- Acciones: Editar textos y Exportar a PDF -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="toggleEditBtn" type="button"
+          class="flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border border-slatebrand/60 text-slatebrand-deep bg-slatebrand-mist hover:bg-slatebrand hover:text-white transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span id="editBtnLabel">Editar CV</span>
+        </button>
 
-                <div class="hero-portrait-wrapper reveal-right delay-200">
-                    <div class="hero-portrait-card floating">
-                        <div class="hero-portrait">
-                            <img src="https://raw.githubusercontent.com/coraymattcz/cvcoraymatc/main/2632113c-9563-4a1f-933d-a648752ef6ce.png" 
-                                 alt="Corayma Yanira Tito Cruz" 
-                                 class="hero-portrait-img"
-                                 onerror="this.onerror=null; this.src='https://placehold.co/400x500/7690bc/ffffff?text=Corayma+Ttito';">
-                            <div class="hero-portrait-caption">
-                                Corayma Yanira Tito Cruz — Arequipa, PE
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <button id="printBtn" type="button"
+          class="flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl bg-charcoal text-white hover:bg-charcoal-deep border border-charcoal transition shadow-sm">
+          <svg class="w-3.5 h-3.5 text-slatebrand-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V2h12v7" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span class="hidden sm:inline">Descargar PDF</span>
+          <span class="sm:hidden">PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner contextual del Modo Edición -->
+  <div id="editBanner" class="no-print hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3">
+    <div class="bg-slatebrand-mist border border-slatebrand/60 text-charcoal rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-slatebrand animate-pulse"></span>
+        <span><strong>Modo edición activo:</strong> haz clic en cualquier texto para editarlo directamente o en tu fotografía y logotipos para reemplazarlos por tus imágenes.</span>
+      </div>
+      <span class="font-medium text-slatebrand-deep">Al terminar, usa «Descargar PDF»</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HOJA PRINCIPAL DEL CURRÍCULUM VITAE (PAPEL CLARO #FFFFFF)
+  ========================================================== -->
+  <main class="px-3 sm:px-6 py-6 sm:py-10">
+    <article id="cv-sheet" class="paper-light paper-light-grain max-w-6xl mx-auto rounded-[2rem] shadow-[0_24px_70px_-24px_rgba(42,45,44,0.22)] border border-beige-deep/90 overflow-hidden">
+
+      <!-- =========================================================
+           1. PRESENTACIÓN PERSONAL (ENCABEZADO EDITORIAL DE CV)
+      ========================================================== -->
+      <section id="perfil" class="relative px-6 sm:px-10 lg:px-14 pt-10 pb-12 lg:pt-14 lg:pb-14">
+        <!-- Filete editorial superior -->
+        <div class="hidden sm:flex items-center justify-between text-[11px] font-medium tracking-[0.18em] uppercase text-muted border-b border-beige-deep pb-4 mb-10">
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-charcoal"></span>
+            <span data-editable="true">Currículum Vitae · Comunicación &amp; Marketing Digital</span>
+          </span>
+          <span class="font-serif italic normal-case tracking-normal text-sm text-slatebrand-deep">
+            Hoja de Vida — <span data-editable="true">Edición 2026</span>
+          </span>
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-slatebrand"></span>
+            <span data-editable="true">Cerro Colorado, Arequipa</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Columna izquierda: Composición tipográfica del saludo y nombre -->
+          <div class="lg:col-span-7 space-y-5 animate-fade-up">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-beige border border-beige-deep text-[11px] font-semibold tracking-[0.16em] uppercase text-charcoal">
+              <svg class="w-3 h-3 text-slatebrand-deep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+              </svg>
+              <span data-editable="true">Relaciones Públicas · Marketing Digital</span>
             </div>
-        </div>
-    </section>
 
-    <!-- 2. Barra de Métricas / Destacados -->
-    <section class="metrics-bar">
-        <div class="container">
-            <div class="metrics-grid">
-                <div class="metric-card reveal delay-100">
-                    <div class="metric-number">Formación Superior</div>
-                    <div class="metric-title">UNSA — Relaciones Públicas</div>
-                    <div class="metric-desc">Ciencias de la Comunicación | 2023 - Presente</div>
-                </div>
-
-                <div class="metric-card reveal delay-200">
-                    <div class="metric-number">Idiomas</div>
-                    <div class="metric-title">Inglés Básico (A2)</div>
-                    <div class="metric-desc">Competencia comunicativa global y técnica</div>
-                </div>
-
-                <div class="metric-card reveal delay-300">
-                    <div class="metric-number">Especialización</div>
-                    <div class="metric-title">Atención al Cliente & Contenido Digital</div>
-                    <div class="metric-desc">Gestión presencial, canales digitales y producción audiovisual</div>
-                </div>
+            <!-- Saludo editorial con inicial caligráfica en #7690bc -->
+            <div class="pt-1">
+              <h1 class="text-4xl sm:text-5xl xl:text-[4.15rem] font-semibold tracking-tight text-charcoal leading-[1.08] flex flex-wrap items-baseline gap-x-2">
+                <span data-editable="true">Hola, soy</span>
+                <span class="inline-flex items-baseline whitespace-nowrap">
+                  <span data-editable="true" class="font-script text-slatebrand text-[4.8rem] sm:text-[6.2rem] xl:text-[7.2rem] font-normal leading-[0.6] pr-1.5 -ml-1 select-text">C</span><span data-editable="true" class="font-semibold tracking-tight text-charcoal">orayma!</span>
+                </span>
+              </h1>
+              <p class="mt-3 text-sm sm:text-base font-bold text-slatebrand-deep tracking-[0.08em] uppercase">
+                <span data-editable="true">Corayma Yanira Ttito Cruz</span>
+              </p>
             </div>
-        </div>
-    </section>
 
-    <!-- Layout de 2 Columnas (Experiencia y Servicios) -->
-    <section class="content-section" id="experiencia">
-        <div class="container">
-            <div class="two-column-layout">
-                
-                <!-- 3. Sección Izquierda - Experiencia & Proyectos (Selected Works) -->
-                <div class="left-column">
-                    <div class="column-header reveal-left">
-                        <h2 class="column-title">Experiencia & Proyectos</h2>
-                        <span class="column-subtitle">Selected Works</span>
-                    </div>
+            <!-- Píldora de especialidad en fondo carbón texturizado #2a2d2c -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <div class="relative inline-flex items-center gap-2.5 paper-dark text-white px-5 py-2.5 rounded-full shadow-sm border border-charcoal">
+                <svg class="w-3.5 h-3.5 text-slatebrand-light shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                  <path d="M2 2l7.586 7.586" />
+                </svg>
+                <span data-editable="true" class="text-[11px] sm:text-xs font-semibold tracking-[0.11em] uppercase">Ciencias de la Comunicación · RR. PP. &amp; Contenido Digital</span>
 
-                    <!-- Proyecto Voluntariado -->
-                    <div class="work-card reveal-left delay-100">
-                        <div class="work-header">
-                            <h3 class="work-role">Voluntariado Internacional</h3>
-                            <span class="work-tag">Proyecto Latam</span>
-                        </div>
-                        <div class="work-org">Work and Family (Latinoamérica)</div>
-                        <p class="work-desc">
-                            Participación activa en la elaboración y difusión de la primera encuesta internacional en Latinoamérica sobre <strong>Seguridad Psicológica en Organizaciones</strong>.
-                        </p>
-                        <ul class="key-list">
-                            <li>Diseño y ejecución de estrategias de comunicación para difusión regional.</li>
-                            <li>Coordinación de actividades interinstitucionales y logística operativa.</li>
-                            <li>Promoción de iniciativas para el bienestar y la cultura organizacional.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Formación y Certificaciones -->
-                    <div style="margin-top: 3.5rem;">
-                        <div class="column-header" style="border-bottom-width: 1px;">
-                            <h3 class="column-title" style="font-size: 1.15rem;">Formación & Certificaciones</h3>
-                            <span class="column-subtitle">Acreditaciones</span>
-                        </div>
-
-                        <div class="cert-grid">
-                            <div class="cert-item reveal-left delay-100">
-                                <div class="cert-title">Certificado en Creación de Video</div>
-                                <div class="cert-issuer">Entre Líneas</div>
-                                <div class="cert-detail">Formación integral en fundamentos de producción audiovisual y contenido digital.</div>
-                            </div>
-
-                            <div class="cert-item reveal-left delay-200">
-                                <div class="cert-title">Seminario Internacional: Innovación y Comunicación</div>
-                                <div class="cert-issuer">UNSA — Escuela de Ciencias de la Comunicación</div>
-                                <div class="cert-detail">Investigación Cualitativa y Tendencias Emergentes con Inteligencia Artificial (IA).</div>
-                            </div>
-
-                            <div class="cert-item reveal-left delay-300">
-                                <div class="cert-title">Certificado en Seguridad Vial</div>
-                                <div class="cert-issuer">SUTRAN</div>
-                                <div class="cert-detail">Prevención de siniestros viales y cultura de transporte responsable.</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Sección Derecha - Servicios & Competencias (Services / Skills) -->
-                <div class="right-column" id="competencias">
-                    <div class="column-header reveal-right">
-                        <h2 class="column-title">Servicios & Competencias</h2>
-                        <span class="column-subtitle">Capabilities</span>
-                    </div>
-
-                    <div class="skill-block reveal-right delay-100">
-                        <div class="skill-category">Estrategia & Comunicación</div>
-                        <p class="skill-text">
-                            Desarrollo e implementación de planes de comunicación efectiva, fortalecimiento de relaciones públicas organizacionales y atención al cliente integral (tanto en entornos presenciales como en canales digitales).
-                        </p>
-                        <div class="skill-tags">
-                            <span class="skill-pill">Relaciones Públicas</span>
-                            <span class="skill-pill">Atención al Cliente Digital</span>
-                            <span class="skill-pill">Comunicación Asertiva</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-block reveal-right delay-200">
-                        <div class="skill-category">Creación de Contenido</div>
-                        <p class="skill-text">
-                            Dominio de conceptos esenciales de producción audiovisual, desarrollo de piezas de contenido para redes sociales y redacción adaptada a distintos públicos.
-                        </p>
-                        <div class="skill-tags">
-                            <span class="skill-pill">Producción Audiovisual</span>
-                            <span class="skill-pill">Estrategia Digital</span>
-                            <span class="skill-pill">Edición de Video</span>
-                        </div>
-                    </div>
-
-                    <div class="skill-block reveal-right delay-300">
-                        <div class="skill-category">Habilidades Blandas</div>
-                        <p class="skill-text">
-                            Capacidades interpersonales orientadas al trabajo ágil, resolución de problemas bajo presión y colaboración dinámica dentro de equipos multidisciplinarios.
-                        </p>
-                        <div class="skill-tags">
-                            <span class="skill-pill">Escucha Activa</span>
-                            <span class="skill-pill">Empatía</span>
-                            <span class="skill-pill">Resolución de Conflictos</span>
-                            <span class="skill-pill">Gestión del Tiempo</span>
-                            <span class="skill-pill">Trabajo en Equipo</span>
-                        </div>
-                    </div>
-                </div>
-
+                <!-- Cursor editorial vectorial en #7690bc -->
+                <svg class="hidden sm:block absolute -right-5 -bottom-4 w-5 h-5 text-slatebrand drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2l16 10-7.5 1.5L9 21 4 2z" />
+                </svg>
+              </div>
             </div>
-        </div>
-    </section>
 
-    <!-- 5. Sección de Proceso / Metodología de Trabajo -->
-    <section class="process-section" id="proceso">
-        <div class="container">
-            <div class="process-header reveal">
-                <span class="column-subtitle">Workflow</span>
-                <h2>Mi Proceso de Trabajo</h2>
-                <p style="color: var(--text-muted); font-size: 0.95rem;">
-                    Una metodología estructurada en 4 etapas para transformar necesidades de comunicación en resultados tangibles.
+            <!-- Resumen breve de presentación -->
+            <p data-editable="true" class="text-base sm:text-[1.02rem] text-muted leading-relaxed max-w-xl pt-1">
+              Estudiante de <strong class="text-charcoal font-semibold">Ciencias de la Comunicación</strong> con especialidad en <strong class="text-charcoal font-semibold">Relaciones Públicas</strong> y formación en <strong class="text-slatebrand-deep font-semibold">Marketing Digital</strong>. Enfoco mi trabajo en la comunicación estratégica, la creación de contenido visual para redes sociales y el fortalecimiento de marca.
+            </p>
+
+            <!-- Datos rápidos de contacto en cabecera (formato clásico-editorial de CV) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-beige-deep max-w-xl text-xs">
+              <button type="button" onclick="copyText(document.getElementById('phoneValue').textContent.trim(), 'Teléfono copiado')"
+                class="flex items-center gap-2 text-left text-charcoal hover:text-slatebrand-deep transition py-1">
+                <span class="w-7 h-7 rounded-lg bg-beige flex items-center justify-center shrink-0 text-slatebrand-deep">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <span data-editable="true" class="font-semibold truncate">950-344-084</span>
+              </button>
+
+              <button type="button" onclick="copyText(document.getElementById('emailValue').textContent.trim(), 'Correo copiado')"
+                class="flex items-center gap-2 text-left text-charcoal hover:text-slatebrand-deep transition py-1 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-beige flex items-center justify-center shrink-0 text-slatebrand-deep">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </span>
+                <span data-editable="true" class="font-semibold truncate">corayma.ttc@gmail.com</span>
+              </button>
+
+              <div class="flex items-center gap-2 text-charcoal py-1">
+                <span class="w-7 h-7 rounded-lg bg-beige flex items-center justify-center shrink-0 text-slatebrand-deep">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <span data-editable="true" class="font-semibold truncate">Arequipa, Perú</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Fotografía profesional + barra minimalista de herramientas en #2a2d2c -->
+          <div class="lg:col-span-5 flex items-center justify-center lg:justify-end gap-3 sm:gap-4">
+            <!-- Barra lateral de diseño en carbón mate #2a2d2c con acento #7690bc -->
+            <div class="hidden sm:flex flex-col items-center gap-2.5 py-3 px-2 rounded-2xl paper-dark text-beige shadow-lg border border-charcoal-soft shrink-0" aria-hidden="true">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center bg-slatebrand text-white">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5 3l14 9-6.5 1.2L10 20 5 3z" />
+                </svg>
+              </div>
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center text-beige/80">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                </svg>
+              </div>
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center font-serif font-bold text-sm text-slatebrand-light">
+                T
+              </div>
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center text-beige/80">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="4" width="16" height="16" rx="2" />
+                </svg>
+              </div>
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center text-beige/80">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </div>
+              <div class="w-4 h-px bg-white/20 my-0.5"></div>
+              <!-- Muestras cromáticas: #7690bc y #ece8e4 -->
+              <div class="relative w-7 h-7">
+                <span class="absolute bottom-0 right-0 w-4 h-4 rounded-sm bg-slatebrand border border-white/60"></span>
+                <span class="absolute top-0 left-0 w-4 h-4 rounded-sm bg-beige border border-white"></span>
+              </div>
+            </div>
+
+            <!-- Marco editorial redondeado con selección punteada #7690bc -->
+            <div class="relative w-full max-w-[320px] sm:max-w-[345px]">
+              <div class="absolute -inset-2.5 rounded-[2rem] border border-dashed border-slatebrand pointer-events-none"></div>
+              <span class="absolute -top-3.5 -left-3.5 w-2.5 h-2.5 bg-white border-[1.5px] border-charcoal"></span>
+              <span class="absolute -top-3.5 -right-3.5 w-2.5 h-2.5 bg-white border-[1.5px] border-charcoal"></span>
+              <span class="absolute -bottom-3.5 -left-3.5 w-2.5 h-2.5 bg-white border-[1.5px] border-charcoal"></span>
+              <span class="absolute -bottom-3.5 -right-3.5 w-2.5 h-2.5 bg-white border-[1.5px] border-charcoal"></span>
+
+              <button type="button" data-upload-target="heroPhotoImg"
+                class="group relative block w-full aspect-[4/5] rounded-[1.75rem] overflow-hidden bg-beige border border-beige-deep shadow-lg text-left focus:outline-none focus:ring-2 focus:ring-slatebrand"
+                title="Haz clic para subir tu fotografía profesional">
+                <img id="heroPhotoImg"
+                  src="https://placehold.co/640x800/ece8e4/2a2d2c?text=Corayma+Ttito%0A%0AHaz+clic+para%0Asubir+tu+foto"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x800/ece8e4/2a2d2c?text=Tu+Fotograf%C3%ADa';"
+                  alt="Espacio para fotografía profesional de Corayma Yanira Ttito Cruz"
+                  class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/30 via-transparent to-transparent pointer-events-none"></div>
+
+                <div class="no-print absolute inset-x-4 bottom-4 flex items-center justify-between gap-2 bg-white/95 backdrop-blur-sm border border-slatebrand/45 px-3.5 py-2.5 rounded-2xl shadow-sm transition group-hover:bg-charcoal group-hover:text-white group-hover:border-charcoal">
+                  <div class="flex items-center gap-2 text-xs font-semibold">
+                    <svg class="w-4 h-4 shrink-0 text-slatebrand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                    <span>Subir fotografía</span>
+                  </div>
+                  <span class="text-[10px] uppercase tracking-wider text-slatebrand-deep group-hover:text-slatebrand-light">4:5</span>
+                </div>
+              </button>
+
+              <!-- Etiqueta discreta de edición -->
+              <div class="hidden sm:flex absolute -top-4 -right-5 bg-charcoal text-white rounded-full px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase shadow-md border border-slatebrand/50 items-center gap-1.5">
+                <svg class="w-2.5 h-2.5 text-slatebrand-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                </svg>
+                <span data-editable="true">CV 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. SOBRE MÍ / PERFIL PROFESIONAL (BLOQUE BEIGE #ECE8E4)
+      ========================================================== -->
+      <section id="sobre-mi" class="avoid-break px-6 sm:px-10 lg:px-14 pb-12 lg:pb-14">
+        <div class="relative rounded-[2rem] bg-beige border border-beige-deep p-6 sm:p-10 lg:p-11 overflow-hidden">
+          <div class="absolute -right-14 -top-14 w-56 h-56 rounded-full bg-slatebrand/12 pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-12 w-44 h-44 rounded-full bg-charcoal/5 pointer-events-none"></div>
+
+          <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Texto del perfil extraído directamente de tu CV -->
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-block relative px-4 py-1.5 border border-dashed border-slatebrand-deep bg-white/90">
+                <span class="absolute -top-1 -left-1 w-2 h-2 bg-white border border-charcoal"></span>
+                <span class="absolute -top-1 -right-1 w-2 h-2 bg-white border border-charcoal"></span>
+                <span class="absolute -bottom-1 -left-1 w-2 h-2 bg-white border border-charcoal"></span>
+                <span class="absolute -bottom-1 -right-1 w-2 h-2 bg-white border border-charcoal"></span>
+                <h2 class="text-xs sm:text-sm font-bold tracking-[0.22em] uppercase text-charcoal">Sobre Mí · Perfil</h2>
+              </div>
+
+              <div class="space-y-4 text-sm sm:text-[0.96rem] text-charcoal/90 leading-relaxed">
+                <p data-editable="true">
+                  Estudiante de <strong class="text-charcoal font-semibold">Ciencias de la Comunicación</strong>, con especialidad en <strong class="text-charcoal font-semibold">Relaciones Públicas</strong> y formación en <strong class="text-slatebrand-deep font-semibold">Marketing Digital</strong>. Cuento con conocimientos en comunicación estratégica, creación y diseño de contenido digital, elaboración de piezas gráficas y diseño web básico. Tengo experiencia en el desarrollo de contenido visual y promocional para redes sociales.
                 </p>
+                <p data-editable="true">
+                  Me caracterizo por mi creatividad, iniciativa, capacidad de adaptación y habilidades comunicativas, así como por mi facilidad para trabajar en equipo, brindar atención al cliente y desenvolverme en entornos dinámicos. Mantengo una orientación hacia el aprendizaje continuo y el desarrollo de estrategias que contribuyan al posicionamiento y crecimiento de las marcas.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-semibold text-charcoal">
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-slatebrand-deep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                  <span data-editable="true">Creatividad e iniciativa</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-slatebrand-deep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                  <span data-editable="true">Capacidad de adaptación</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-slatebrand-deep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                  <span data-editable="true">Aprendizaje continuo</span>
+                </span>
+              </div>
             </div>
 
-            <div class="process-grid">
-                <div class="process-card reveal delay-100">
-                    <div class="process-number">01</div>
-                    <h3 class="process-title">Escuchar & Empatizar</h3>
-                    <p class="process-desc">Identificar las necesidades reales de la organización y comprender a fondo el perfil del público objetivo.</p>
-                </div>
-
-                <div class="process-card reveal delay-200">
-                    <div class="process-number">02</div>
-                    <h3 class="process-title">Planificar</h3>
-                    <p class="process-desc">Diseñar estrategias comunicativas objetivas, estructuradas y alineadas a las metas institucionales.</p>
-                </div>
-
-                <div class="process-card reveal delay-300">
-                    <div class="process-number">03</div>
-                    <h3 class="process-title">Crear</h3>
-                    <p class="process-desc">Desarrollar contenidos dinámicos, narrativas efectivas y soluciones visuales/audiovisuales de valor.</p>
-                </div>
-
-                <div class="process-card reveal delay-400">
-                    <div class="process-number">04</div>
-                    <h3 class="process-title">Conectar</h3>
-                    <p class="process-desc">Ejecutar acciones con un enfoque sólido en la resolución de problemas y atención de máxima calidad.</p>
-                </div>
+            <!-- Tarjetas resumen clave (con contraste en papel oscuro #2a2d2c) -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-beige-deep shadow-xs">
+                <p data-editable="true" class="text-xl sm:text-2xl font-bold text-charcoal tracking-tight">UNSA</p>
+                <p data-editable="true" class="mt-1 text-xs font-medium text-muted leading-snug">Comunicación &amp; RR. PP. (2023 — Act.)</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slatebrand/45 shadow-xs">
+                <p data-editable="true" class="text-lg sm:text-xl font-bold text-slatebrand-deep tracking-tight">INFOUNSA</p>
+                <p data-editable="true" class="mt-1 text-xs font-medium text-muted leading-snug">Marketing Digital (2026 — Act.)</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-beige-deep shadow-xs">
+                <p data-editable="true" class="text-base sm:text-lg font-bold text-charcoal tracking-tight">Arequipa</p>
+                <p data-editable="true" class="mt-1 text-xs font-medium text-muted leading-snug">Cerro Colorado, Perú</p>
+              </div>
+              <div class="paper-dark paper-dark-grain text-white rounded-2xl p-4 sm:p-5 border border-charcoal shadow-xs">
+                <p data-editable="true" class="text-base sm:text-lg font-bold text-slatebrand-light tracking-tight">ES / EN / PT</p>
+                <p data-editable="true" class="mt-1 text-xs font-medium text-beige leading-snug">Español nativo · Inglés y portugués básico</p>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- 6. Llamado a la Acción / Banner Inferior -->
-    <section class="cta-section" id="contacto">
-        <div class="container">
-            <div class="cta-header reveal" style="text-align: center; margin-bottom: 3.5rem;">
-                <h2 class="cta-title serif" style="margin-bottom: 0;">
-                    "¿Construimos <em>proyectos comunicativos</em> juntos?"
-                </h2>
-            </div>
-            
-            <div class="contact-wrapper">
-                <!-- ÁREA 1: Información de Contacto -->
-                <div class="contact-info reveal-left delay-100">
-                    <h3 class="contact-heading">Contáctame</h3>
-                    <p class="contact-subheading">¡Trabajemos juntos!</p>
-                    
-                    <p class="contact-text">
-                        ¿Tienes algún proyecto en mente o necesitas más información? Envíame un mensaje mediante el formulario o escríbeme directamente por WhatsApp.
-                    </p>
-                    
-                    <a href="https://wa.me/51950344084" target="_blank" rel="noopener noreferrer" class="whatsapp-card">
-                        <div class="whatsapp-icon">
-                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.888-.788-1.487-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.012c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-                            </svg>
-                        </div>
-                        <div class="whatsapp-details">
-                            <span class="wa-title">WhatsApp</span>
-                            <span class="wa-number">+51 950 344 084</span>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- ÁREA 2: Formulario de Contacto -->
-                <div class="contact-form-area reveal-right delay-200">
-                    <form id="contactoForm" class="custom-form">
-                        
-                        <div class="form-group">
-                            <label for="nombre">Nombre</label>
-                            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre completo">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="telefono">Teléfono</label>
-                            <input type="tel" id="telefono" name="telefono" required placeholder="Tu número telefónico">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="correoelectronico">Correo Electrónico</label>
-                            <input type="email" id="correoelectronico" name="correoelectronico" required placeholder="tucorreo@ejemplo.com">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="mensaje">Mensaje</label>
-                            <textarea id="mensaje" name="mensaje" required rows="4" placeholder="¿Cómo te puedo ayudar?"></textarea>
-                        </div>
-
-                        <button type="submit" id="btnEnviar" class="btn-submit">
-                            <span id="textoBtn">Enviar Mensaje</span>
-                            <svg id="iconoEnviar" style="width: 20px; height: 20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                            
-                            <svg id="spinnerEnviar" class="hidden animate-spin" style="width: 20px; height: 20px;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                        </button>
-                    </form>
-                </div>
-            </div>
+      <!-- =========================================================
+           3. EXPERIENCIA PROFESIONAL, ACADÉMICA Y VOLUNTARIADO
+           (Estructura limpia de CV, sin galería de portafolio)
+      ========================================================== -->
+      <section id="experiencia" class="px-6 sm:px-10 lg:px-14 pb-12 lg:pb-14">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-beige-deep pb-4 mb-9">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 rounded-full bg-charcoal text-white px-4 py-1 text-[11px] font-bold tracking-[0.2em] uppercase">
+              <svg class="w-3 h-3 text-slatebrand-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+              Experiencia &amp; Voluntariado
+            </span>
+            <h2 data-editable="true" class="text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">
+              Trayectoria en comunicación &amp; contenido digital
+            </h2>
+          </div>
+          <p class="no-print text-xs text-muted">
+            Haz clic en los recuadros de iniciales para subir el logotipo de cada organización
+          </p>
         </div>
-    </section>
 
-    <!-- 7. Pie de Página (Footer) -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    Corayma Ttito
-                </div>
+        <div class="space-y-7 relative">
+          <!-- Línea vertical de cronología -->
+          <div class="hidden md:block absolute left-[18px] top-3 bottom-3 w-px bg-gradient-to-b from-charcoal via-slatebrand to-beige-deep" aria-hidden="true"></div>
 
-                <div class="footer-contact">
-                    <span>📞 <a href="javascript:void(0)" onclick="copyContact('950344084', 'Teléfono copiado')">950-344-084</a></span>
-                    <span>✉️ <a href="javascript:void(0)" onclick="copyContact('yaniradal8@gmail.com', 'Correo copiado')">yaniradal8@gmail.com</a></span>
-                    <span>📍 Cerro Colorado, Arequipa</span>
-                </div>
+          <!-- EXPERIENCIA 1: HAPPY WASI -->
+          <article class="avoid-break relative md:pl-14">
+            <div class="hidden md:flex absolute left-0 top-2 w-9 h-9 rounded-full bg-white border border-slatebrand shadow-xs items-center justify-center">
+              <svg class="w-4 h-4 text-slatebrand-deep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
             </div>
 
-            <div class="footer-copy">
-                &copy; 2026 Corayma Yanira Tito Cruz. Todos los derechos reservados. Estética Web Editorial.
+            <div class="rounded-3xl bg-white border border-beige-deep p-5 sm:p-7 hover:border-slatebrand transition shadow-[0_8px_28px_-18px_rgba(42,45,44,0.16)]">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Funciones y responsabilidades -->
+                <div class="lg:col-span-8 space-y-4">
+                  <div class="flex flex-wrap items-center gap-3.5">
+                    <button type="button" data-upload-target="logoExp1"
+                      class="w-12 h-12 rounded-2xl bg-charcoal border border-slatebrand/40 flex items-center justify-center overflow-hidden shrink-0 hover:scale-105 transition"
+                      title="Subir logotipo de Happy Wasi">
+                      <img id="logoExp1"
+                        src="https://placehold.co/120x120/2a2d2c/ece8e4?text=HW"
+                        onerror="this.onerror=null;this.src='https://placehold.co/120x120/2a2d2c/ece8e4?text=LOGO';"
+                        alt="Logotipo Happy Wasi"
+                        class="w-full h-full object-cover" />
+                    </button>
+
+                    <div class="min-w-0">
+                      <span data-editable="true" class="inline-block text-[11px] font-semibold tracking-[0.12em] uppercase text-slatebrand-deep bg-slatebrand-mist border border-slatebrand/35 px-2.5 py-0.5 rounded-full">
+                        Social Media &amp; Contenido
+                      </span>
+                      <h3 data-editable="true" class="text-lg sm:text-xl font-bold text-charcoal mt-1">
+                        Diseño de Contenido — Happy Wasi
+                      </h3>
+                      <p data-editable="true" class="text-sm font-medium text-muted">
+                        Centro de masajes y medicina complementaria · Arequipa
+                      </p>
+                    </div>
+                  </div>
+
+                  <ul class="space-y-2 text-sm text-muted leading-relaxed pl-1">
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-slatebrand mt-2 shrink-0"></span>
+                      <span data-editable="true">Diseño de publicaciones para redes sociales orientadas a comunicar y promocionar los servicios del emprendimiento.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-charcoal mt-2 shrink-0"></span>
+                      <span data-editable="true">Elaboración de piezas gráficas promocionales para sus campañas de difusión.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-slatebrand mt-2 shrink-0"></span>
+                      <span data-editable="true">Creación de historias para Instagram, adaptando el contenido a los formatos de la plataforma.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-charcoal mt-2 shrink-0"></span>
+                      <span data-editable="true">Desarrollo de contenido visual para Instagram y Facebook, contribuyendo a la comunicación digital de la marca.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Ficha resumen ejecutiva (en lugar de galería de portafolio) -->
+                <div class="lg:col-span-4 rounded-2xl bg-beige-light border border-beige-deep p-4 sm:p-5 space-y-3">
+                  <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-slatebrand-deep border-b border-beige-deep pb-2">
+                    Ficha del puesto
+                  </p>
+                  <div class="space-y-2.5 text-xs">
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-wider text-muted">Canales gestionados</span>
+                      <span data-editable="true" class="font-semibold text-charcoal">Instagram (Feed &amp; Stories) · Facebook</span>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-wider text-muted">Enfoque principal</span>
+                      <span data-editable="true" class="font-semibold text-charcoal">Comunicación digital y promoción de servicios</span>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-wider text-muted">Herramientas clave</span>
+                      <div class="flex flex-wrap gap-1.5 mt-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-white border border-beige-deep text-[10px] font-semibold text-charcoal">Canva</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white border border-beige-deep text-[10px] font-semibold text-charcoal">Meta Business</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white border border-beige-deep text-[10px] font-semibold text-charcoal">CapCut</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
+          </article>
+
+          <!-- EXPERIENCIA 2: VOLUNTARIADO WORK AND FAMILY -->
+          <article class="avoid-break relative md:pl-14">
+            <div class="hidden md:flex absolute left-0 top-2 w-9 h-9 rounded-full bg-white border border-charcoal/40 shadow-xs items-center justify-center">
+              <svg class="w-4 h-4 text-charcoal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-beige-deep p-5 sm:p-7 hover:border-slatebrand transition shadow-[0_8px_28px_-18px_rgba(42,45,44,0.16)]">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div class="lg:col-span-8 space-y-4">
+                  <div class="flex flex-wrap items-center gap-3.5">
+                    <button type="button" data-upload-target="logoExp2"
+                      class="w-12 h-12 rounded-2xl bg-beige border border-beige-deep flex items-center justify-center overflow-hidden shrink-0 hover:scale-105 transition"
+                      title="Subir logotipo de Work and Family">
+                      <img id="logoExp2"
+                        src="https://placehold.co/120x120/ece8e4/2a2d2c?text=WF"
+                        onerror="this.onerror=null;this.src='https://placehold.co/120x120/ece8e4/2a2d2c?text=LOGO';"
+                        alt="Logotipo Work and Family Latinoamérica"
+                        class="w-full h-full object-cover" />
+                    </button>
+
+                    <div class="min-w-0">
+                      <span data-editable="true" class="inline-block text-[11px] font-semibold tracking-[0.12em] uppercase text-charcoal bg-beige px-2.5 py-0.5 rounded-full">
+                        Voluntariado Internacional
+                      </span>
+                      <h3 data-editable="true" class="text-lg sm:text-xl font-bold text-charcoal mt-1">
+                        Voluntariado — Work and Family (Latinoamérica)
+                      </h3>
+                      <p data-editable="true" class="text-sm font-medium text-muted">
+                        A cargo de Rodolfo Cotrina Barrantes
+                      </p>
+                    </div>
+                  </div>
+
+                  <p data-editable="true" class="text-sm text-charcoal/90 leading-relaxed pl-1">
+                    Participación en el desarrollo de la primera encuesta internacional en Latinoamérica sobre seguridad psicológica en organizaciones.
+                  </p>
+
+                  <ul class="space-y-2 text-sm text-muted leading-relaxed pl-1">
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-slatebrand mt-2 shrink-0"></span>
+                      <span data-editable="true">Apoyo en el desarrollo de estrategias de comunicación para la difusión del proyecto.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-charcoal mt-2 shrink-0"></span>
+                      <span data-editable="true">Colaboración en la organización y coordinación de actividades relacionadas con la encuesta.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-slatebrand mt-2 shrink-0"></span>
+                      <span data-editable="true">Participación en iniciativas orientadas a promover la importancia de la seguridad psicológica dentro de las organizaciones.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Ficha resumen del voluntariado -->
+                <div class="lg:col-span-4 rounded-2xl bg-beige-light border border-beige-deep p-4 sm:p-5 space-y-3">
+                  <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-slatebrand-deep border-b border-beige-deep pb-2">
+                    Alcance del proyecto
+                  </p>
+                  <div class="space-y-2.5 text-xs">
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-wider text-muted">Ámbito</span>
+                      <span data-editable="true" class="font-semibold text-charcoal">Internacional — Latinoamérica</span>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-wider text-muted">Eje temático</span>
+                      <span data-editable="true" class="font-semibold text-charcoal">Seguridad psicológica en organizaciones</span>
+                    </div>
+                    <div>
+                      <span class="block text-[10px] uppercase tracking-wider text-muted">Competencias aplicadas</span>
+                      <div class="flex flex-wrap gap-1.5 mt-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-white border border-beige-deep text-[10px] font-semibold text-charcoal">RR. PP.</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white border border-beige-deep text-[10px] font-semibold text-charcoal">Difusión</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white border border-beige-deep text-[10px] font-semibold text-charcoal">Coordinación</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-    </footer>
+      </section>
 
-    <!-- Elemento Toast de Notificación -->
-    <div class="toast" id="toast">Notificación</div>
+      <!-- =========================================================
+           4. FORMACIÓN ACADÉMICA + 5. HERRAMIENTAS DIGITALES
+      ========================================================== -->
+      <section class="avoid-break px-6 sm:px-10 lg:px-14 pb-12 lg:pb-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
 
-    <!-- JavaScript para Interacciones y Responsividad -->
-    <script>
-        // Toggle Menú Hamburguesa
-        const hamburgerBtn = document.getElementById('hamburgerBtn');
-        const navLinks = document.getElementById('navLinks');
-        const navLinkItems = document.querySelectorAll('.nav-link');
+          <!-- Columna izquierda: FORMACIÓN ACADÉMICA -->
+          <div id="formacion" class="lg:col-span-5 flex flex-col">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="inline-flex items-center gap-2 rounded-full bg-charcoal text-white px-4 py-1 text-[11px] font-bold tracking-[0.2em] uppercase">
+                <svg class="w-3 h-3 text-slatebrand-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                Formación Académica
+              </span>
+              <span class="h-px flex-1 bg-beige-deep"></span>
+            </div>
 
-        hamburgerBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
+            <div class="rounded-3xl bg-beige-light border border-beige-deep p-6 sm:p-7 space-y-7 flex-1 flex flex-col justify-center">
+              <!-- INFOUNSA -->
+              <div class="relative pl-6 border-l-2 border-slatebrand space-y-1.5">
+                <span class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-slatebrand ring-4 ring-beige-light"></span>
+                <span data-editable="true" class="text-[11px] font-bold tracking-[0.14em] uppercase text-slatebrand-deep">2026 — Actualidad</span>
+                <h3 data-editable="true" class="text-base font-bold text-charcoal leading-snug">
+                  Marketing Digital
+                </h3>
+                <p data-editable="true" class="text-sm font-medium text-charcoal/85">
+                  Instituto de Informática de la Universidad Nacional de San Agustín de Arequipa (INFOUNSA)
+                </p>
+                <p data-editable="true" class="text-xs text-muted">
+                  Formación orientada a estrategias digitales, gestión de plataformas y posicionamiento de marcas.
+                </p>
+              </div>
 
-        navLinkItems.forEach(item => {
-            item.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
+              <!-- UNSA -->
+              <div class="relative pl-6 border-l-2 border-charcoal/50 space-y-1.5">
+                <span class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-charcoal ring-4 ring-beige-light"></span>
+                <span data-editable="true" class="text-[11px] font-bold tracking-[0.14em] uppercase text-slatebrand-deep">2023 — Actualidad</span>
+                <h3 data-editable="true" class="text-base font-bold text-charcoal leading-snug">
+                  Ciencias de la Comunicación, especialidad en Relaciones Públicas
+                </h3>
+                <p data-editable="true" class="text-sm font-medium text-charcoal/85">
+                  Universidad Nacional de San Agustín (UNSA)
+                </p>
+                <p data-editable="true" class="text-xs text-muted">
+                  Arequipa, Perú · Comunicación estratégica, imagen institucional y vinculación con públicos.
+                </p>
+              </div>
+            </div>
+          </div>
 
-        // ScrollSpy para resaltar menú según scroll
-        window.addEventListener('scroll', () => {
-            let current = '';
-            const sections = document.querySelectorAll('section');
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 120;
-                if (pageYOffset >= sectionTop) {
-                    current = section.getAttribute('id');
-                }
-            });
+          <!-- Columna derecha: HERRAMIENTAS DIGITALES (6 herramientas del PDF) -->
+          <div id="herramientas" class="lg:col-span-7 flex flex-col">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="inline-block relative px-4 py-1 border border-dashed border-slatebrand bg-slatebrand-mist/85">
+                <span class="absolute -top-1 -left-1 w-2 h-2 bg-white border border-charcoal"></span>
+                <span class="absolute -top-1 -right-1 w-2 h-2 bg-white border border-charcoal"></span>
+                <span class="absolute -bottom-1 -left-1 w-2 h-2 bg-white border border-charcoal"></span>
+                <span class="absolute -bottom-1 -right-1 w-2 h-2 bg-white border border-charcoal"></span>
+                <h2 class="text-[11px] font-bold tracking-[0.2em] uppercase text-charcoal">Herramientas Digitales</h2>
+              </div>
+              <span class="h-px flex-1 bg-beige-deep"></span>
+            </div>
 
-            navLinkItems.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
+            <div class="rounded-3xl bg-white border border-beige-deep p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4" id="softwareGrid">
+                <!-- Canva -->
+                <button type="button" onclick="selectSoftware('Canva', 'Diseño Social Media', 'Creación ágil de publicaciones, historias, carruseles y piezas gráficas promocionales adaptadas a cada red social.')"
+                  class="sw-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-2xl bg-beige-light border border-beige-deep/80 hover:border-slatebrand hover:bg-white hover:shadow-sm transition focus:outline-none focus:ring-2 focus:ring-slatebrand">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#00C4CC] to-[#7D2AE8] text-white flex items-center justify-center font-serif italic font-semibold text-lg shadow-sm group-hover:-translate-y-0.5 transition">
+                    Canva
+                  </div>
+                  <span class="text-xs font-bold text-charcoal">Canva</span>
+                  <span class="text-[10px] font-medium text-slatebrand-deep bg-white px-2 py-0.5 rounded-full border border-slatebrand/30">Diseño ágil</span>
+                </button>
 
-        // --- Intersection Observer para Animaciones (Scroll Reveal) ---
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px 0px -10% 0px', // Activa la animación un poco antes de llegar al fondo
-            threshold: 0.15 // 15% del elemento debe ser visible
-        };
+                <!-- Meta Business Suite -->
+                <button type="button" onclick="selectSoftware('Meta Business Suite', 'Gestión de Redes', 'Planificación, programación y seguimiento del contenido visual para Instagram y Facebook desde un mismo panel.')"
+                  class="sw-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-2xl bg-beige-light border border-beige-deep/80 hover:border-slatebrand hover:bg-white hover:shadow-sm transition focus:outline-none focus:ring-2 focus:ring-slatebrand">
+                  <div class="w-14 h-14 rounded-2xl bg-[#0668E1] text-white flex items-center justify-center shadow-sm group-hover:-translate-y-0.5 transition">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold text-charcoal leading-tight">Meta Business Suite</span>
+                  <span class="text-[10px] font-medium text-slatebrand-deep bg-white px-2 py-0.5 rounded-full border border-slatebrand/30">IG &amp; FB</span>
+                </button>
 
-        const scrollObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target); // Animar solo una vez para mejor rendimiento
-                }
-            });
-        }, observerOptions);
+                <!-- HubSpot -->
+                <button type="button" onclick="selectSoftware('HubSpot', 'Marketing & CRM', 'Apoyo en estrategias de marketing digital, organización de contactos y seguimiento comunicacional para marcas.')"
+                  class="sw-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-2xl bg-beige-light border border-beige-deep/80 hover:border-slatebrand hover:bg-white hover:shadow-sm transition focus:outline-none focus:ring-2 focus:ring-slatebrand">
+                  <div class="w-14 h-14 rounded-2xl bg-[#FF7A59] text-white flex items-center justify-center shadow-sm group-hover:-translate-y-0.5 transition">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3.5" />
+                      <line x1="12" y1="8.5" x2="12" y2="4" />
+                      <circle cx="12" cy="3" r="1.2" fill="currentColor" />
+                      <line x1="15" y1="14" x2="18.5" y2="16.5" />
+                      <circle cx="19.5" cy="17.2" r="1.4" fill="currentColor" />
+                      <line x1="9" y1="14" x2="5.5" y2="16.5" />
+                      <circle cx="4.5" cy="17.2" r="1.2" fill="currentColor" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold text-charcoal">HubSpot</span>
+                  <span class="text-[10px] font-medium text-slatebrand-deep bg-white px-2 py-0.5 rounded-full border border-slatebrand/30">Marketing</span>
+                </button>
 
-        // Observar todos los elementos con clases reveal al cargar el DOM
-        document.addEventListener('DOMContentLoaded', () => {
-            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-            revealElements.forEach(el => scrollObserver.observe(el));
-            
-            // Activar inmediatamente los elementos del Hero Section con un ligero retraso
-            setTimeout(() => {
-                document.querySelectorAll('#perfil .reveal-left, #perfil .reveal-right').forEach(el => {
-                    el.classList.add('active');
-                });
-            }, 100);
-        });
+                <!-- CapCut -->
+                <button type="button" onclick="selectSoftware('CapCut', 'Video & Reels', 'Edición audiovisual dinámica y vertical para historias, Reels y contenido promocional para redes sociales.')"
+                  class="sw-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-2xl bg-beige-light border border-beige-deep/80 hover:border-slatebrand hover:bg-white hover:shadow-sm transition focus:outline-none focus:ring-2 focus:ring-slatebrand">
+                  <div class="w-14 h-14 rounded-2xl bg-charcoal text-white flex items-center justify-center shadow-sm group-hover:-translate-y-0.5 transition">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 7l16 10" />
+                      <path d="M20 7L4 17" />
+                      <rect x="3" y="5" width="18" height="14" rx="2.5" stroke-opacity="0.35" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold text-charcoal">CapCut</span>
+                  <span class="text-[10px] font-medium text-slatebrand-deep bg-white px-2 py-0.5 rounded-full border border-slatebrand/30">Audiovisual</span>
+                </button>
 
-        // Copiar datos de contacto al portapapeles
-        function copyContact(text, message) {
-            const tempInput = document.createElement("input");
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
+                <!-- Adobe Photoshop -->
+                <button type="button" onclick="selectSoftware('Adobe Photoshop', 'Edición Visual', 'Elaboración de piezas gráficas publicitarias, ajuste fotográfico, composición y adaptación de formatos digitales.')"
+                  class="sw-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-2xl bg-beige-light border border-beige-deep/80 hover:border-slatebrand hover:bg-white hover:shadow-sm transition focus:outline-none focus:ring-2 focus:ring-slatebrand">
+                  <div class="w-14 h-14 rounded-2xl bg-[#001E36] text-[#31A8FF] border border-[#31A8FF]/35 flex items-center justify-center font-bold text-2xl tracking-tight shadow-sm group-hover:-translate-y-0.5 transition">
+                    Ps
+                  </div>
+                  <span class="text-xs font-bold text-charcoal">Photoshop</span>
+                  <span class="text-[10px] font-medium text-slatebrand-deep bg-white px-2 py-0.5 rounded-full border border-slatebrand/30">Piezas gráficas</span>
+                </button>
 
-            showToast(message);
+                <!-- Adobe Illustrator -->
+                <button type="button" onclick="selectSoftware('Adobe Illustrator', 'Diseño Vectorial', 'Creación de recursos vectoriales, iconos y composiciones gráficas escalables para identidad y campañas.')"
+                  class="sw-card group flex flex-col items-center text-center gap-2.5 p-4 rounded-2xl bg-beige-light border border-beige-deep/80 hover:border-slatebrand hover:bg-white hover:shadow-sm transition focus:outline-none focus:ring-2 focus:ring-slatebrand">
+                  <div class="w-14 h-14 rounded-2xl bg-[#330000] text-[#FF9A00] border border-[#FF9A00]/35 flex items-center justify-center font-bold text-2xl tracking-tight shadow-sm group-hover:-translate-y-0.5 transition">
+                    Ai
+                  </div>
+                  <span class="text-xs font-bold text-charcoal">Illustrator</span>
+                  <span class="text-[10px] font-medium text-slatebrand-deep bg-white px-2 py-0.5 rounded-full border border-slatebrand/30">Vectores</span>
+                </button>
+              </div>
+
+              <!-- Barra interactiva de detalle -->
+              <div id="softwareInfoBar" class="rounded-2xl bg-beige border border-beige-deep px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-slatebrand shrink-0"></span>
+                  <p class="text-charcoal leading-snug">
+                    <strong id="swName">Canva</strong> — <span id="swDesc" class="text-muted">Creación ágil de publicaciones, historias, carruseles y piezas gráficas promocionales adaptadas a cada red social.</span>
+                  </p>
+                </div>
+                <span id="swTag" class="font-bold text-charcoal bg-white px-2.5 py-0.5 rounded-full border border-slatebrand/40 shrink-0">Diseño Social Media</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. HABILIDADES TÉCNICAS Y BLANDAS (CUADRO VECTORIAL #7690BC)
+      ========================================================== -->
+      <section id="habilidades" class="avoid-break px-6 sm:px-10 lg:px-14 pb-12 lg:pb-14">
+        <div class="relative rounded-[2rem] border-2 border-dashed border-slatebrand bg-slatebrand-mist/55 p-6 sm:p-9 lg:p-10">
+          <!-- Nodos cuadrados de selección vectorial en #2a2d2c -->
+          <span class="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-charcoal"></span>
+          <span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-charcoal"></span>
+          <span class="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-charcoal"></span>
+          <span class="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-charcoal"></span>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-slatebrand-deep">Perfil Competencial</span>
+              <h2 data-editable="true" class="text-xl sm:text-2xl font-bold text-charcoal">Habilidades técnicas &amp; blandas</h2>
+            </div>
+            <p class="no-print text-xs text-muted">Haz clic en cualquier etiqueta para ver su descripción</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+            <!-- Subgrupo: Habilidades Técnicas -->
+            <div class="lg:col-span-7 space-y-3">
+              <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-charcoal flex items-center gap-2">
+                <span class="w-4 h-px bg-slatebrand"></span>
+                Habilidades Técnicas
+              </h3>
+              <div class="flex flex-wrap gap-2.5">
+                <button type="button" onclick="selectSkill(this, 'Diseño de contenido para redes sociales', 'Planificación visual y adaptación de formatos para Instagram y Facebook alineados a la identidad de cada marca.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-charcoal text-white shadow-xs hover:scale-[1.03] transition flex items-center gap-1.5">
+                  <span class="text-slatebrand-light">✦</span> Diseño de contenido para redes sociales
+                </button>
+                <button type="button" onclick="selectSkill(this, 'Elaboración de piezas gráficas publicitarias', 'Composición de anuncios, afiches digitales y gráficos promocionales orientados a campañas de difusión.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal border border-slatebrand/60 hover:bg-slatebrand-mist hover:scale-[1.03] transition">
+                  Piezas gráficas publicitarias
+                </button>
+                <button type="button" onclick="selectSkill(this, 'Marketing digital', 'Comprensión de estrategias digitales, contenido de valor y posicionamiento en plataformas sociales.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slatebrand text-charcoal font-bold shadow-xs hover:scale-[1.03] transition">
+                  Marketing digital
+                </button>
+                <button type="button" onclick="selectSkill(this, 'Creación y organización de contenido digital', 'Estructuración de parrillas, bancos visuales y orden documental para flujos constantes de publicación.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige text-charcoal border border-beige-deep hover:border-charcoal/40 hover:scale-[1.03] transition">
+                  Creación y organización de contenido
+                </button>
+                <button type="button" onclick="selectSkill(this, 'Producción audiovisual', 'Fundamentos de creación de video y edición vertical para historias, Reels y contenido dinámico.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-charcoal border border-charcoal/25 hover:bg-beige-light hover:scale-[1.03] transition">
+                  Producción audiovisual
+                </button>
+                <button type="button" onclick="selectSkill(this, 'Diseño web básico', 'Conocimientos base para estructurar páginas limpias, legibles y coherentes con la identidad visual.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slatebrand-deep border border-slatebrand/50 hover:bg-slatebrand-mist hover:scale-[1.03] transition">
+                  Diseño web básico
+                </button>
+                <button type="button" onclick="selectSkill(this, 'Atención al cliente presencial y digital', 'Trato cordial, claro y resolutivo en distintos canales de comunicación y servicio.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-beige-light text-charcoal border border-beige-deep hover:border-slatebrand hover:scale-[1.03] transition">
+                  Atención al cliente presencial y digital
+                </button>
+                <button type="button" onclick="selectSkill(this, 'Inglés básico', 'Lectura y comprensión básica de términos, recursos digitales y herramientas internacionales.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-muted border border-beige-deep hover:border-charcoal/40 hover:scale-[1.03] transition">
+                  Inglés básico
+                </button>
+                <button type="button" onclick="selectSkill(this, 'Portugués básico', 'Comprensión y comunicación básica en portugués, útil en entornos y proyectos regionales de Latinoamérica.')"
+                  class="skill-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-muted border border-beige-deep hover:border-charcoal/40 hover:scale-[1.03] transition">
+                  Portugués básico
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Línea contextual de la habilidad seleccionada -->
+          <div class="mt-6 pt-4 border-t border-slatebrand/35 flex items-center gap-3 text-xs sm:text-sm">
+            <svg class="w-4 h-4 text-slatebrand-deep shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+            <p class="text-muted">
+              <strong id="skillTitle" class="text-charcoal">Diseño de contenido para redes sociales:</strong>
+              <span id="skillDesc">Planificación visual y adaptación de formatos para Instagram y Facebook alineados a la identidad de cada marca.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           WORKFLOW — MI PROCESO DE TRABAJO (4 ETAPAS PROGRESIVAS)
+      ========================================================== -->
+      <section id="workflow" class="avoid-break px-6 sm:px-10 lg:px-14 pb-12 lg:pb-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-beige-deep pb-5 mb-8">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 rounded-full bg-slatebrand-mist text-slatebrand-deep border border-slatebrand/45 px-4 py-1 text-[11px] font-bold tracking-[0.2em] uppercase">
+              <svg class="w-3 h-3 text-slatebrand-deep" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+              <span data-editable="true">Workflow</span>
+            </span>
+            <h2 data-editable="true" class="text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">
+              Mi Proceso de Trabajo
+            </h2>
+          </div>
+
+          <p data-editable="true" class="text-xs sm:text-sm text-muted leading-relaxed max-w-md md:text-right">
+            Una metodología estructurada en 4 etapas para transformar necesidades de comunicación en resultados tangibles.
+          </p>
+        </div>
+
+        <!-- Cuadrícula de 4 etapas con progresión cromática de la paleta (#FFFFFF → #ECE8E4 → #EEF2F8 → #2A2D2C) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+
+          <!-- Etapa 01: Escuchar & Empatizar -->
+          <div class="relative group flex flex-col justify-between rounded-3xl bg-white border border-beige-deep hover:border-slatebrand p-5 sm:p-6 transition duration-300 hover:-translate-y-1 shadow-[0_8px_24px_-16px_rgba(42,45,44,0.14)]">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span data-editable="true" class="font-serif italic text-4xl font-semibold leading-none text-slatebrand-deep">01</span>
+                <span class="w-10 h-10 rounded-xl bg-slatebrand-mist border border-slatebrand/35 flex items-center justify-center text-slatebrand-deep shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="h-px w-full bg-beige-deep"></div>
+
+              <div class="space-y-2">
+                <h3 data-editable="true" class="text-base font-bold text-charcoal leading-snug">
+                  Escuchar &amp; Empatizar
+                </h3>
+                <p data-editable="true" class="text-xs sm:text-[0.83rem] text-muted leading-relaxed">
+                  Identificar las necesidades reales de la organización y comprender a fondo el perfil del público objetivo.
+                </p>
+              </div>
+            </div>
+
+            <!-- Indicador de progreso 1/4 -->
+            <div class="flex items-center gap-1.5 pt-5" aria-hidden="true">
+              <span class="w-6 h-1 rounded-full bg-slatebrand"></span>
+              <span class="w-3 h-1 rounded-full bg-beige-deep"></span>
+              <span class="w-3 h-1 rounded-full bg-beige-deep"></span>
+              <span class="w-3 h-1 rounded-full bg-beige-deep"></span>
+            </div>
+
+            <!-- Conector hacia etapa 02 (visible en escritorio) -->
+            <span class="hidden lg:flex absolute -right-[22px] top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-slatebrand/55 items-center justify-center text-slatebrand-deep shadow-xs pointer-events-none" aria-hidden="true">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Etapa 02: Planificar -->
+          <div class="relative group flex flex-col justify-between rounded-3xl bg-beige border border-beige-deep hover:border-slatebrand p-5 sm:p-6 transition duration-300 hover:-translate-y-1 shadow-[0_8px_24px_-16px_rgba(42,45,44,0.14)]">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span data-editable="true" class="font-serif italic text-4xl font-semibold leading-none text-charcoal">02</span>
+                <span class="w-10 h-10 rounded-xl bg-white border border-beige-deep flex items-center justify-center text-charcoal shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="h-px w-full bg-beige-deep"></div>
+
+              <div class="space-y-2">
+                <h3 data-editable="true" class="text-base font-bold text-charcoal leading-snug">
+                  Planificar
+                </h3>
+                <p data-editable="true" class="text-xs sm:text-[0.83rem] text-charcoal/80 leading-relaxed">
+                  Diseñar estrategias comunicativas objetivas, estructuradas y alineadas a las metas institucionales.
+                </p>
+              </div>
+            </div>
+
+            <!-- Indicador de progreso 2/4 -->
+            <div class="flex items-center gap-1.5 pt-5" aria-hidden="true">
+              <span class="w-4 h-1 rounded-full bg-slatebrand-deep"></span>
+              <span class="w-6 h-1 rounded-full bg-slatebrand-deep"></span>
+              <span class="w-3 h-1 rounded-full bg-white"></span>
+              <span class="w-3 h-1 rounded-full bg-white"></span>
+            </div>
+
+            <!-- Conector hacia etapa 03 (visible en escritorio) -->
+            <span class="hidden lg:flex absolute -right-[22px] top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-slatebrand/55 items-center justify-center text-slatebrand-deep shadow-xs pointer-events-none" aria-hidden="true">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Etapa 03: Crear -->
+          <div class="relative group flex flex-col justify-between rounded-3xl bg-slatebrand-mist border border-slatebrand/50 hover:border-slatebrand-deep p-5 sm:p-6 transition duration-300 hover:-translate-y-1 shadow-[0_8px_24px_-16px_rgba(42,45,44,0.14)]">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span data-editable="true" class="font-serif italic text-4xl font-semibold leading-none text-slatebrand-deep">03</span>
+                <span class="w-10 h-10 rounded-xl bg-slatebrand-deep text-white flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                    <path d="M2 2l7.586 7.586" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="h-px w-full bg-slatebrand/30"></div>
+
+              <div class="space-y-2">
+                <h3 data-editable="true" class="text-base font-bold text-charcoal leading-snug">
+                  Crear
+                </h3>
+                <p data-editable="true" class="text-xs sm:text-[0.83rem] text-charcoal/80 leading-relaxed">
+                  Desarrollar contenidos dinámicos, narrativas efectivas y soluciones visuales/audiovisuales de valor.
+                </p>
+              </div>
+            </div>
+
+            <!-- Indicador de progreso 3/4 -->
+            <div class="flex items-center gap-1.5 pt-5" aria-hidden="true">
+              <span class="w-3 h-1 rounded-full bg-slatebrand-deep"></span>
+              <span class="w-3 h-1 rounded-full bg-slatebrand-deep"></span>
+              <span class="w-6 h-1 rounded-full bg-slatebrand-deep"></span>
+              <span class="w-3 h-1 rounded-full bg-white"></span>
+            </div>
+
+            <!-- Conector hacia etapa 04 (visible en escritorio) -->
+            <span class="hidden lg:flex absolute -right-[22px] top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-charcoal border border-slatebrand-light/70 items-center justify-center text-slatebrand-light shadow-xs pointer-events-none" aria-hidden="true">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Etapa 04: Conectar (bloque final de impacto en carbón mate #2a2d2c) -->
+          <div class="relative group flex flex-col justify-between rounded-3xl paper-dark paper-dark-grain text-white border border-charcoal p-5 sm:p-6 transition duration-300 hover:-translate-y-1 shadow-md">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span data-editable="true" class="font-serif italic text-4xl font-semibold leading-none text-slatebrand-light">04</span>
+                <span class="w-10 h-10 rounded-xl bg-slatebrand-light text-charcoal flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="h-px w-full bg-white/15"></div>
+
+              <div class="space-y-2">
+                <h3 data-editable="true" class="text-base font-bold text-white leading-snug">
+                  Conectar
+                </h3>
+                <p data-editable="true" class="text-xs sm:text-[0.83rem] text-beige/90 leading-relaxed">
+                  Ejecutar acciones con un enfoque sólido en la resolución de problemas y atención de máxima calidad.
+                </p>
+              </div>
+            </div>
+
+            <!-- Indicador de progreso 4/4 -->
+            <div class="flex items-center gap-1.5 pt-5" aria-hidden="true">
+              <span class="w-3 h-1 rounded-full bg-slatebrand-light"></span>
+              <span class="w-3 h-1 rounded-full bg-slatebrand-light"></span>
+              <span class="w-3 h-1 rounded-full bg-slatebrand-light"></span>
+              <span class="w-6 h-1 rounded-full bg-slatebrand-light"></span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. INFORMACIÓN COMPLEMENTARIA
+           (Certificados + Idiomas + Disponibilidad & Referencias en papel oscuro #2a2d2c)
+      ========================================================== -->
+      <section class="avoid-break px-6 sm:px-10 lg:px-14 pb-12 lg:pb-14">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-charcoal">Información Complementaria</span>
+          <span class="h-px flex-1 bg-slatebrand/45"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 lg:gap-6">
+          <!-- Bloque 1: Formación Complementaria -->
+          <div class="lg:col-span-5 rounded-3xl bg-beige-light border border-beige-deep p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-charcoal">Formación Complementaria</h3>
+              <svg class="w-4 h-4 text-slatebrand-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="7" />
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+              </svg>
+            </div>
+            <ul class="space-y-3.5 text-sm">
+              <li class="pb-3 border-b border-beige-deep/80 space-y-0.5">
+                <div class="flex items-start justify-between gap-2">
+                  <p data-editable="true" class="font-bold text-charcoal leading-snug text-xs sm:text-sm">
+                    Seminario Internacional «Innovación y Comunicación: Investigación Cualitativa y Tendencias Emergentes (IA)»
+                  </p>
+                  <span data-editable="true" class="text-[10px] font-bold text-slatebrand-deep bg-white border border-slatebrand/40 px-2 py-0.5 rounded-full shrink-0">2025</span>
+                </div>
+                <p data-editable="true" class="text-xs text-muted">Escuela Profesional de Ciencias de la Comunicación — UNSA · 27 y 28 de mayo de 2025</p>
+              </li>
+              <li class="pb-3 border-b border-beige-deep/80 space-y-0.5">
+                <p data-editable="true" class="font-bold text-charcoal leading-snug text-xs sm:text-sm">
+                  Certificado en Creación de Video
+                </p>
+                <p data-editable="true" class="text-xs text-muted">Entre Líneas · Fundamentos de producción audiovisual y creación de contenido digital.</p>
+              </li>
+              <li class="space-y-0.5">
+                <p data-editable="true" class="font-bold text-charcoal leading-snug text-xs sm:text-sm">
+                  Certificado: Importancia de la Seguridad Vial para la Prevención de Siniestros Viales
+                </p>
+                <p data-editable="true" class="text-xs text-muted">Superintendencia de Transporte Terrestre de Personas, Carga y Mercancías (SUTRAN).</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Bloque 2: Idiomas & Áreas de Interés -->
+          <div class="lg:col-span-3 rounded-3xl bg-white border border-beige-deep p-6 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-charcoal">Idiomas</h3>
+              <div class="space-y-3.5">
+                <div class="flex items-center justify-between text-sm">
+                  <span data-editable="true" class="font-semibold text-charcoal">Español</span>
+                  <div class="flex items-center gap-2">
+                    <span data-editable="true" class="text-[11px] text-muted">Nativo</span>
+                    <div class="flex gap-1" aria-label="Nivel 5 de 5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                  <span data-editable="true" class="font-semibold text-charcoal">Inglés</span>
+                  <div class="flex items-center gap-2">
+                    <span data-editable="true" class="text-[11px] text-muted">Básico</span>
+                    <div class="flex gap-1" aria-label="Nivel 2 de 5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-slatebrand"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-slatebrand"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-beige-deep"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-beige-deep"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-beige-deep"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-sm">
+                  <span data-editable="true" class="font-semibold text-charcoal">Portugués</span>
+                  <div class="flex items-center gap-2">
+                    <span data-editable="true" class="text-[11px] text-muted">Básico</span>
+                    <div class="flex gap-1" aria-label="Nivel 2 de 5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-slatebrand"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-slatebrand"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-beige-deep"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-beige-deep"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-beige-deep"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-beige-deep space-y-2">
+              <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-slatebrand-deep">Intereses</h3>
+              <p data-editable="true" class="text-xs text-muted leading-relaxed">
+                ✦ Comunicación estratégica &amp; RR. PP.<br />
+                ✦ Creación de contenido digital.<br />
+                ✦ Marketing y atención al cliente.
+              </p>
+            </div>
+          </div>
+
+          <!-- Bloque 3 (Reemplazo de QR): Disponibilidad, Modalidad & Referencias en papel oscuro #2a2d2c -->
+          <div class="md:col-span-2 lg:col-span-4 paper-dark paper-dark-grain text-white rounded-3xl border border-charcoal p-6 flex flex-col justify-between gap-5 shadow-md">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+                <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-slatebrand-light">Disponibilidad &amp; Datos</h3>
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold bg-white/10 text-beige px-2.5 py-0.5 rounded-full border border-slatebrand/40">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slatebrand-light"></span>
+                  <span data-editable="true">Activa</span>
+                </span>
+              </div>
+
+              <dl class="space-y-3 text-xs">
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-slatebrand-light shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  </svg>
+                  <div>
+                    <dt class="text-[10px] uppercase tracking-[0.14em] text-beige/70">Modalidad &amp; Tipo</dt>
+                    <dd data-editable="true" class="font-semibold text-white mt-0.5">Prácticas / Medio tiempo / Presencial, híbrida o remota</dd>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-slatebrand-light shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <div>
+                    <dt class="text-[10px] uppercase tracking-[0.14em] text-beige/70">Áreas objetivo</dt>
+                    <dd data-editable="true" class="font-semibold text-white mt-0.5">Relaciones Públicas, Community Management y Marketing Digital</dd>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-slatebrand-light shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  <div>
+                    <dt class="text-[10px] uppercase tracking-[0.14em] text-beige/70">Referencias</dt>
+                    <dd data-editable="true" class="font-semibold text-white mt-0.5">Referencias académicas y de voluntariado disponibles a solicitud</dd>
+                  </div>
+                </div>
+              </dl>
+            </div>
+
+            <button type="button" onclick="copyCvSummary()"
+              class="no-print w-full inline-flex items-center justify-center gap-2 bg-slatebrand text-charcoal font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-slatebrand-light transition shadow-sm">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copiar resumen de CV</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. CONTACTO (FOOTER EN TEXTURA OSCURA #2A2D2C + #7690BC)
+      ========================================================== -->
+      <footer id="contacto" class="avoid-break paper-dark paper-dark-grain text-white px-6 sm:px-10 lg:px-14 pt-11 pb-9 overflow-hidden">
+        <div class="space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-7">
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.22em] uppercase text-slatebrand-light">
+                <svg class="w-3 h-3 text-slatebrand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                Contacto
+              </span>
+              <h2 data-editable="true" class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
+                Hablemos de tu próximo <span class="font-script text-5xl sm:text-6xl font-normal text-slatebrand-light align-middle -my-2">p</span><span class="font-serif italic text-beige">royecto</span>
+              </h2>
+            </div>
+
+            <button type="button" onclick="copyText(document.getElementById('emailValue').textContent.trim(), 'Correo copiado al portapapeles')"
+              class="no-print self-start md:self-auto inline-flex items-center gap-2.5 bg-beige text-charcoal px-5 py-3 rounded-full text-xs sm:text-sm font-bold hover:bg-white transition shadow-md">
+              <svg class="w-4 h-4 text-slatebrand-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copiar correo</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
+            <!-- Correo -->
+            <button type="button" onclick="copyText(document.getElementById('emailValue').textContent.trim(), 'Correo copiado al portapapeles')"
+              class="text-left group flex items-start gap-3 p-3 rounded-2xl hover:bg-white/10 transition">
+              <span class="w-9 h-9 rounded-xl bg-white/10 border border-slatebrand/35 flex items-center justify-center shrink-0 text-slatebrand-light group-hover:bg-slatebrand group-hover:text-charcoal transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-slatebrand-light/90">Correo</p>
+                <p id="emailValue" data-editable="true" class="font-medium text-white break-all">corayma.ttc@gmail.com</p>
+              </div>
+            </button>
+
+            <!-- Teléfono / WhatsApp (redirección directa con mensaje predeterminado) -->
+            <a href="https://wa.me/51950344084?text=Hola%20Corayma%2C%20vi%20tu%20CV%20y%20me%20gustar%C3%ADa%20conversar%20contigo%20sobre%20una%20oportunidad%20profesional."
+              target="_blank" rel="noopener noreferrer"
+              class="text-left group flex items-start gap-3 p-3 rounded-2xl hover:bg-white/10 transition">
+              <span class="w-9 h-9 rounded-xl bg-white/10 border border-slatebrand/35 flex items-center justify-center shrink-0 text-slatebrand-light group-hover:bg-slatebrand group-hover:text-charcoal transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-slatebrand-light/90">Teléfono / WhatsApp</p>
+                <p id="phoneValue" data-editable="true" class="font-medium text-white">+51 950 344 084</p>
+                <p class="no-print text-[10px] text-beige/70 group-hover:text-slatebrand-light transition">Enviar mensaje por WhatsApp →</p>
+              </div>
+            </a>
+
+            <!-- Ubicación -->
+            <div class="flex items-start gap-3 p-3 rounded-2xl">
+              <span class="w-9 h-9 rounded-xl bg-white/10 border border-slatebrand/35 flex items-center justify-center shrink-0 text-slatebrand-light">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-slatebrand-light/90">Ubicación</p>
+                <p data-editable="true" class="font-medium text-white">Cerro Colorado, Arequipa</p>
+              </div>
+            </div>
+
+            <!-- Perfil profesional -->
+            <div class="flex items-start gap-3 p-3 rounded-2xl">
+              <span class="w-9 h-9 rounded-xl bg-white/10 border border-slatebrand/35 flex items-center justify-center shrink-0 text-slatebrand-light">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </span>
+              <div class="min-w-0 space-y-1">
+                <p class="text-[10px] uppercase tracking-[0.16em] text-slatebrand-light/90">Red Profesional</p>
+                <p class="text-xs font-semibold text-white">
+                  <a href="https://www.linkedin.com/in/corayma-yanira-ttito-cruz-08a42b343?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="underline decoration-slatebrand underline-offset-4 hover:text-slatebrand-light transition">LinkedIn</a>
+                  <span class="opacity-40 mx-1.5">·</span>
+                  <a href="https://wa.me/51950344084?text=Hola%20Corayma%2C%20vi%20tu%20CV%20y%20me%20gustar%C3%ADa%20conversar%20contigo%20sobre%20una%20oportunidad%20profesional." target="_blank" rel="noopener noreferrer" class="underline decoration-slatebrand underline-offset-4 hover:text-slatebrand-light transition">WhatsApp</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-5 border-t border-white/10 text-[11px] text-beige/80">
+            <span data-editable="true">© 2026 Corayma Yanira Ttito Cruz · Currículum Vitae</span>
+            <span class="font-serif italic text-sm text-slatebrand-light">Gracias por tu tiempo</span>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <!-- LÓGICA INTERACTIVA -->
+  <script>
+    let isEditMode = false;
+    let activeUploadTargetId = null;
+    let toastTimer = null;
+
+    /**
+     * Muestra notificación flotante no bloqueante (sin alert())
+     */
+    function showToast(message) {
+      try {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        if (!toast || !toastMessage) return;
+
+        toastMessage.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 3200);
+      } catch (err) {
+        console.error('Error al mostrar toast:', err);
+      }
+    }
+
+    /**
+     * Copia segura al portapapeles compatible con iFrames
+     */
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (ok) {
+          showToast(successMsg || 'Copiado al portapapeles');
+        } else {
+          showToast('Selecciona el texto manualmente para copiarlo.');
         }
+      } catch (err) {
+        console.error('Error al copiar:', err);
+        showToast('No se pudo copiar automáticamente.');
+      }
+    }
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2500);
+    /**
+     * Copia un resumen ejecutivo del CV listo para pegar en correo o WhatsApp
+     */
+    function copyCvSummary() {
+      const email = document.getElementById('emailValue')?.textContent.trim() || 'corayma.ttc@gmail.com';
+      const phone = document.getElementById('phoneValue')?.textContent.trim() || '+51 950 344 084';
+      const summary = [
+        'Corayma Yanira Ttito Cruz',
+        'Ciencias de la Comunicación (RR. PP.) — UNSA | Marketing Digital — INFOUNSA',
+        'Ubicación: Cerro Colorado, Arequipa, Perú',
+        'Idiomas: Español (nativo), Inglés (básico), Portugués (básico)',
+        'Experiencia: Diseño de Contenido (Happy Wasi) y Voluntariado Internacional (Work and Family LatAm)',
+        'Herramientas: Canva, Meta Business Suite, HubSpot, CapCut, Photoshop, Illustrator',
+        `Contacto: ${phone} | ${email}`,
+        'LinkedIn: https://www.linkedin.com/in/corayma-yanira-ttito-cruz-08a42b343'
+      ].join('\n');
+
+      copyText(summary, 'Resumen de CV copiado para enviar por mensaje o correo.');
+    }
+
+    /**
+     * Activa o desactiva la edición directa de textos
+     */
+    function toggleEditMode() {
+      try {
+        isEditMode = !isEditMode;
+        const sheet = document.getElementById('cv-sheet');
+        const editBtn = document.getElementById('toggleEditBtn');
+        const editBtnLabel = document.getElementById('editBtnLabel');
+        const editBanner = document.getElementById('editBanner');
+        const editables = document.querySelectorAll('[data-editable="true"]');
+
+        editables.forEach((el) => {
+          el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+        });
+
+        if (isEditMode) {
+          sheet.classList.add('edit-mode-active');
+          editBanner.classList.remove('hidden');
+          editBtn.classList.add('bg-slatebrand', 'text-white');
+          editBtn.classList.remove('bg-slatebrand-mist', 'text-slatebrand-deep');
+          editBtnLabel.textContent = 'Finalizar edición';
+          showToast('Modo edición activado. Haz clic en textos o imágenes para personalizar.');
+        } else {
+          sheet.classList.remove('edit-mode-active');
+          editBanner.classList.add('hidden');
+          editBtn.classList.remove('bg-slatebrand', 'text-white');
+          editBtn.classList.add('bg-slatebrand-mist', 'text-slatebrand-deep');
+          editBtnLabel.textContent = 'Editar CV';
+          showToast('Cambios listos. Usa «Descargar PDF» para guardar tu CV.');
         }
+      } catch (err) {
+        console.error('Error en modo edición:', err);
+      }
+    }
 
-        // --- Lógica del Formulario de Contacto ---
-        const contactoForm = document.getElementById('contactoForm');
-        const btnEnviar = document.getElementById('btnEnviar');
-        const textoBtn = document.getElementById('textoBtn');
-        const iconoEnviar = document.getElementById('iconoEnviar');
-        const spinnerEnviar = document.getElementById('spinnerEnviar');
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbxbhDFv7n0xuLb2evixwQmfUhDMpQHRwasSy45RabxYGO9RyqPPBnDpbjC0GBfMNCEs/exec';
+    /**
+     * Actualiza la barra descriptiva de Herramientas Digitales
+     */
+    function selectSoftware(name, tag, description) {
+      try {
+        const swName = document.getElementById('swName');
+        const swDesc = document.getElementById('swDesc');
+        const swTag = document.getElementById('swTag');
+        if (swName) swName.textContent = name;
+        if (swDesc) swDesc.textContent = description;
+        if (swTag) swTag.textContent = tag;
+      } catch (err) {
+        console.error('Error al seleccionar herramienta:', err);
+      }
+    }
 
-        if (contactoForm) {
-            contactoForm.addEventListener('submit', e => {
-                e.preventDefault(); 
+    /**
+     * Resalta y muestra el detalle de la habilidad seleccionada
+     */
+    function selectSkill(btn, title, desc) {
+      try {
+        const titleEl = document.getElementById('skillTitle');
+        const descEl = document.getElementById('skillDesc');
+        if (titleEl) titleEl.textContent = title + ':';
+        if (descEl) descEl.textContent = desc;
 
-                // Estado de carga
-                btnEnviar.disabled = true;
-                textoBtn.textContent = 'Enviando...';
-                iconoEnviar.classList.add('hidden');
-                spinnerEnviar.classList.remove('hidden');
+        document.querySelectorAll('.skill-pill').forEach((pill) => {
+          pill.classList.remove('ring-2', 'ring-offset-2', 'ring-slatebrand');
+        });
+        btn.classList.add('ring-2', 'ring-offset-2', 'ring-slatebrand');
+      } catch (err) {
+        console.error('Error al seleccionar habilidad:', err);
+      }
+    }
 
-                const formData = new FormData(contactoForm);
+    /**
+     * Inicialización al cargar la ventana
+     */
+    window.addEventListener('load', () => {
+      try {
+        document.getElementById('toggleEditBtn')?.addEventListener('click', toggleEditMode);
+        document.getElementById('printBtn')?.addEventListener('click', () => {
+          if (isEditMode) toggleEditMode();
+          window.print();
+        });
 
-                fetch(scriptURL, { 
-                    method: 'POST', 
-                    body: formData 
-                })
-                .then(response => {
-                    showToast('¡Mensaje Enviado con éxito!');
-                    contactoForm.reset(); 
-                })
-                .catch(error => {
-                    showToast('Error al enviar. Intenta de nuevo.');
-                    console.error('Error!', error.message);
-                })
-                .finally(() => {
-                    // Restaurar botón
-                    btnEnviar.disabled = false;
-                    textoBtn.textContent = 'Enviar Mensaje';
-                    iconoEnviar.classList.remove('hidden');
-                    spinnerEnviar.classList.add('hidden');
-                });
-            });
-        }
-    </script>
+        // Evitar abrir enlaces externos mientras el modo edición está activo
+        document.querySelectorAll('#cv-sheet a[href]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            if (isEditMode) e.preventDefault();
+          });
+        });
+
+        // Subida interactiva de foto profesional y logotipos de experiencia
+        const fileInput = document.getElementById('imageUploadInput');
+        document.querySelectorAll('[data-upload-target]').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            activeUploadTargetId = trigger.getAttribute('data-upload-target');
+            fileInput?.click();
+          });
+        });
+
+        fileInput?.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file || !activeUploadTargetId) return;
+
+          const objectUrl = URL.createObjectURL(file);
+          const targetImg = document.getElementById(activeUploadTargetId);
+          if (targetImg) {
+            targetImg.src = objectUrl;
+            targetImg.classList.remove('hidden');
+          }
+
+          showToast('Imagen cargada correctamente en tu CV.');
+          fileInput.value = '';
+        });
+      } catch (err) {
+        console.error('Error al inicializar el CV:', err);
+      }
+    });
+  </script>
 </body>
 </html>
