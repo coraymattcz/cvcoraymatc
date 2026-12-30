@@ -10,12 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Paleta oficial solicitada: #7690bc, #ece8e4, #2a2d2c y #ffffff -->
+  <!-- Configuración segura de Tailwind (evita ReferenceError si el CDN tarda o es bloqueado) -->
   <script>
-    tailwind.config = {
+    window.__tailwindConfigured = false;
+    window.__tailwindConfig = {
       theme: {
         extend: {
           colors: {
@@ -45,6 +43,25 @@
         },
       },
     };
+
+    // Aplica la configuración únicamente cuando window.tailwind esté disponible
+    window.__applyTailwindConfig = function () {
+      if (window.__tailwindConfigured) return;
+      if (typeof window.tailwind !== 'undefined' && window.tailwind) {
+        window.tailwind.config = window.__tailwindConfig;
+        window.__tailwindConfigured = true;
+      }
+    };
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com" onload="window.__applyTailwindConfig()" onerror="console.warn('No se pudo cargar Tailwind CSS CDN.')"></script>
+
+  <!-- Aplicar config si Tailwind ya cargó síncronamente o cuando finalice la carga -->
+  <script>
+    window.__applyTailwindConfig();
+    document.addEventListener('DOMContentLoaded', window.__applyTailwindConfig);
+    window.addEventListener('load', window.__applyTailwindConfig);
   </script>
 
   <!-- Estilos personalizados: texturas mate tipo papel claro y carbón oscuro (CSS puro + SVG turbulence) -->
@@ -1589,13 +1606,73 @@
     }
 
     /**
+     * Activa o desactiva el modo de edición directa sobre los textos del CV
+     */
+    function toggleEditMode(options) {
+      try {
+        isEditMode = !isEditMode;
+        const cvSheet = document.getElementById('cv-sheet');
+        const editBanner = document.getElementById('editBanner');
+        const editBtn = document.getElementById('toggleEditBtn');
+        const editBtnLabel = document.getElementById('editBtnLabel');
+
+        cvSheet?.classList.toggle('edit-mode-active', isEditMode);
+        editBanner?.classList.toggle('hidden', !isEditMode);
+
+        // Habilitar o deshabilitar la edición en línea para cada campo editable
+        document.querySelectorAll('[data-editable="true"]').forEach((el) => {
+          if (isEditMode) {
+            el.setAttribute('contenteditable', 'true');
+          } else {
+            el.removeAttribute('contenteditable');
+          }
+        });
+
+        // Quitar el foco activo si el usuario sale del modo edición
+        if (!isEditMode && document.activeElement?.getAttribute?.('data-editable') === 'true') {
+          document.activeElement.blur();
+        }
+
+        if (editBtnLabel) {
+          editBtnLabel.textContent = isEditMode ? 'Finalizar edición' : 'Editar CV';
+        }
+
+        // Actualizar apariencia y estado accesible del botón Editar CV
+        if (editBtn) {
+          editBtn.setAttribute('aria-pressed', String(isEditMode));
+          editBtn.classList.toggle('border-slatebrand/60', !isEditMode);
+          editBtn.classList.toggle('text-slatebrand-deep', !isEditMode);
+          editBtn.classList.toggle('bg-slatebrand-mist', !isEditMode);
+          editBtn.classList.toggle('hover:bg-slatebrand', !isEditMode);
+
+          editBtn.classList.toggle('border-slatebrand-deep', isEditMode);
+          editBtn.classList.toggle('text-white', isEditMode);
+          editBtn.classList.toggle('bg-slatebrand-deep', isEditMode);
+          editBtn.classList.toggle('hover:bg-charcoal', isEditMode);
+        }
+
+        const isSilent = Boolean(options && !(options instanceof Event) && options.silent === true);
+        if (!isSilent) {
+          showToast(
+            isEditMode
+              ? 'Modo edición activado. Haz clic en cualquier texto para editarlo.'
+              : 'Edición finalizada. Ya puedes descargar tu PDF.'
+          );
+        }
+      } catch (err) {
+        console.error('Error al alternar el modo edición:', err);
+        showToast('No se pudo cambiar el modo de edición.');
+      }
+    }
+
+    /**
      * Inicialización al cargar la ventana
      */
     window.addEventListener('load', () => {
       try {
         document.getElementById('toggleEditBtn')?.addEventListener('click', toggleEditMode);
         document.getElementById('printBtn')?.addEventListener('click', () => {
-          if (isEditMode) toggleEditMode();
+          if (isEditMode) toggleEditMode({ silent: true });
           window.print();
         });
 
